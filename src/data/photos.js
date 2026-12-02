@@ -49,6 +49,20 @@ const PHOTO_DETAILS = {
     creditUrl: "https://mostateparks.com/park/knob-noster-state-park",
     alt: "An orange butterfly feeding on white flowers at Knob Noster State Park",
   },
+  sanbornStateStreet: {
+    creditPrefix: "Map",
+    credit: "Sanborn Map Company, 1922 · Library of Congress via Historic Missouri · Public domain",
+    rights: "public-domain",
+    creditUrl: "https://historicmissouri.org/files/show/113",
+    alt: "1922 Sanborn fire-insurance map of downtown Knob Noster: brick storefronts line both sides of State Street between Bridge and McPherson, labeled bank, drugs, barber, post office, furniture and an opera house above a garage",
+  },
+  sanbornDowntown: {
+    creditPrefix: "Map",
+    credit: "Sanborn Map Co., 1922 · Public domain",
+    rights: "public-domain",
+    creditUrl: "https://historicmissouri.org/files/show/113",
+    alt: "Detail of a 1922 Sanborn map showing State Street's brick business blocks, the H. A. Wimer Lumber Co. and the Missionary Baptist Church in downtown Knob Noster",
+  },
   b2Sunset: {
     position: "35% 50%",
     credit: "U.S. Air Force / Senior Airman Noah D. Coger · Public domain",

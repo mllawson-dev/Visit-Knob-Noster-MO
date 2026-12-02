@@ -13,8 +13,8 @@ export default function Downtown() {
   const coffee = DOWNTOWN_BUSINESSES[0];
   return (
     <div className="downtown-page">
-      <PageHero crumb="Around town" title={<>A few blocks.<br />A little discovery.</>} action={<a href="#businesses" className="btn btn-solid">Find your next stop ⟶</a>}>
-        Come for a coffee. Stay for the shop you didn’t expect to find. Take your time around State Street.
+      <PageHero crumb="Around town" title={<>A few blocks.<br />A little discovery.</>} photo={PHOTOS.sanbornStateStreet} action={<a href="#businesses" className="btn btn-solid">Find your next stop ⟶</a>}>
+        Come for a coffee. Stay for the shop you didn’t expect to find. State Street has been the heart of town for more than a century — take your time.
       </PageHero>
       <section className="coffee-story">
         <div className="wrap coffee-story-grid">

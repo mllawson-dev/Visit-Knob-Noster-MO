@@ -70,5 +70,23 @@
     "height": 1125,
     "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAwCdASocABAAPwFsrU8rJiQiMAgBYCAJYgCdMoADOINi12GRipSAAPzNqx0ps645o+GmwSsFCSNCC+sDpHbrDYn3fs02WYAavXjSpjhCClSVx01SFtJ+hviAAAAA",
     "color": "#a39574"
+  },
+  "sanbornStateStreet": {
+    "url": "/images/sanborn-1922-state-street-fallback.jpg",
+    "srcSet": "/images/sanborn-1922-state-street-640.webp 640w, /images/sanborn-1922-state-street-940.webp 940w",
+    "avifSrcSet": "/images/sanborn-1922-state-street-640.avif 640w, /images/sanborn-1922-state-street-940.avif 940w",
+    "width": 940,
+    "height": 820,
+    "placeholder": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwBACdASocABgAPu1kqU2ppaQiMAgBMB2JYwCzgCHfk1W4K+oyQhD5+s8xwAD+6nvXVUrE66nrqrvIb4ySplRoAAQdZlw0eHmFdjehyH9Jj8ffALlskngP6X5OqMRcgsCInXPhf/KLRnrDdiXpOu3XX7ty4xtYwFhsy5hvHGMwQtTqJpjAgAAA",
+    "color": "#e3d0c6"
+  },
+  "sanbornDowntown": {
+    "url": "/images/sanborn-1922-downtown-strip-fallback.jpg",
+    "srcSet": "/images/sanborn-1922-downtown-strip-640.webp 640w, /images/sanborn-1922-downtown-strip-980.webp 980w",
+    "avifSrcSet": "/images/sanborn-1922-downtown-strip-640.avif 640w, /images/sanborn-1922-downtown-strip-980.avif 980w",
+    "width": 980,
+    "height": 580,
+    "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASocABEAPu1kq0+ppSOiMBgIATAdiUAABe8GYRNFVdt9/XlgAP7qfBJcxsnR5LJRQB/DPYliCFp2SP29XdXslxYKA5ShfjNcOPBOKNYWnhgCg71NSGARBt+JAVU4xZgAAAA=",
+    "color": "#e2d0c6"
   }
 }

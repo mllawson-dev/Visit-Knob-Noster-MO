@@ -50,15 +50,15 @@ test.describe("official links and credits", () => {
     });
   }
 
-  test("every photo on the homepage is credited with a link to its source", async ({ page }) => {
+  test("every photo and map on the homepage is credited with a link to its source", async ({ page }) => {
     await page.goto("/");
     const photos = page.locator("figure.destination-photo");
-    await expect(photos).toHaveCount(5);
+    await expect(photos).toHaveCount(6);
     for (const photo of await photos.all()) {
       const credit=photo.locator("figcaption a");
       await expect(credit).toHaveCount(1);
       await expect(credit).toHaveAttribute("href", /^https:\/\//);
-      await expect(credit).toContainText(/Photo:|Source:/);
+      await expect(credit).toContainText(/Photo:|Source:|Map:/);
     }
   });
 });

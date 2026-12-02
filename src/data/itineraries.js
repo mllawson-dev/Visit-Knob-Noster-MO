@@ -1,6 +1,6 @@
 export const FEATURED_STOPS = [
   { time: "Morning", title: "Morning at the park", duration: "Allow 1–2 hours", photo: "creek", to: "/state-park", description: "Begin with a woodland walk at Knob Noster State Park. Choose a trail that suits your pace, using the official map for current routes and conditions." },
-  { time: "Afternoon", title: "Afternoon around town", duration: "Allow 2–3 hours", to: "/downtown", description: "Head to State Street for a browse and something to eat. Coffee Sknobs, local shops, and Jack’s Legacy are places to consider; check opening hours before setting out." },
+  { time: "Afternoon", title: "Afternoon around town", duration: "Allow 2–3 hours", photo: "sanbornDowntown", to: "/downtown", description: "Head to State Street for a browse and something to eat. Coffee Sknobs, local shops, and Jack’s Legacy are places to consider; check opening hours before setting out." },
   { time: "Before heading home", title: "A little more quiet", duration: "Allow 30–60 minutes", photo: "lakeshore", to: "/state-park", description: "Return to the park for a quiet moment beside the water. Plan this last stop around daylight, posted park hours, and any closures." },
 ];
 

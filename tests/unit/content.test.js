@@ -49,7 +49,9 @@ describe("photography", () => {
     expect(photo.credit.length).toBeGreaterThan(5);
     expect(new URL(photo.creditUrl).protocol).toBe("https:");
     if (photo.credit.endsWith("Public domain")) {
-      expect(new URL(photo.creditUrl).hostname).toMatch(/^(commons\.wikimedia\.org|www\.dvidshub\.net)$/);
+      // Public-domain sources: Wikimedia Commons, DVIDS, and the University of Central
+      // Missouri's Historic Missouri archive (Library of Congress Sanborn maps, pre-1929).
+      expect(new URL(photo.creditUrl).hostname).toMatch(/^(commons\.wikimedia\.org|www\.dvidshub\.net|historicmissouri\.org)$/);
     } else {
       expect(photo.rights).toBe("owner-confirmed");
       expect(photo.permissionConfirmedBy).toBe("site-owner");
