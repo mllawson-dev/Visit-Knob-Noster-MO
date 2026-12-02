@@ -57,7 +57,16 @@ describe("weather UI states", () => {
     loadWeather.mockResolvedValue({ current: {...forecast.current,timestamp:"2020-01-01T00:00:00Z"}, days: [{...forecast.days[0],high:null}] });
     const {container}=render(<WeatherWidget />);
     expect(await screen.findByText(/Last available observation/)).toBeTruthy();
-    expect(container.querySelector('.wd-hi').textContent).toBe('—');
+    expect(container.querySelector('.wd-hi')).toBeNull();
+    expect(container.querySelector('.wd-lo').textContent).toBe('49°');
+  });
+  test("labels the remaining overnight period Tonight and hides a missing high", async () => {
+    const date = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    loadWeather.mockResolvedValue({ current: forecast.current, days: [{ ...forecast.days[0], date, high: null }] });
+    const { container } = render(<WeatherWidget />);
+    expect(await screen.findByText("Tonight")).toBeTruthy();
+    expect(container.querySelector(".wd-hi")).toBeNull();
+    expect(container.querySelector(".weather-day").textContent).not.toContain("—");
   });
   test("ignores a response arriving after unmount", async () => {
     let resolve;

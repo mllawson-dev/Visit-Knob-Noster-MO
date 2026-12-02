@@ -21,13 +21,13 @@ export default function ThingsToDo() {
 
   return (
     <>
-      <PageHero variant="poster" crumb="Things to Do" title={<>Find your kind<br />of day.</>} photo={PHOTOS.b2Sunset.url} photoAlt={PHOTOS.b2Sunset.alt} photoCredit={PHOTOS.b2Sunset.credit} photoCreditUrl={PHOTOS.b2Sunset.creditUrl}>
+      <PageHero crumb="Things to Do" title={<>Find your kind<br />of day.</>} photo={PHOTOS.woodland}>
         Take a woodland walk, follow your curiosity downtown, or discover the town’s aviation connection. There’s room to make the day your own.
       </PageHero>
 
       <section className="explore-features"><div className="wrap">
         <article><EditorialPhoto photo={PHOTOS.creek} /><div><p className="kicker">Outdoors / State park</p><h2>Take the slower path.</h2><Link className="editorial-link" to="/state-park">Explore the park ⟶</Link></div></article>
-        <article><EditorialPhoto photo={PHOTOS.jacksLegacy} /><div><p className="kicker">Around town / State Street</p><h2>A stop worth making.</h2><Link className="editorial-link" to="/downtown">Discover local stops ⟶</Link></div></article>
+        <article><div className="town-feature-note" aria-hidden="true"><span>State Street &amp; beyond</span><strong>Coffee.<br />Shops.<br />Good company.</strong></div><div><p className="kicker">Around town / State Street</p><h2>A stop worth making.</h2><Link className="editorial-link" to="/downtown">Discover local stops ⟶</Link></div></article>
       </div></section>
       <nav className="filters" aria-label="Filter by category">
         <div className="wrap">

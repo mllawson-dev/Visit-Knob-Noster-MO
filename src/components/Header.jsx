@@ -39,7 +39,7 @@ export default function Header() {
           <span>{open ? "Close" : "Menu"}</span>
         </button>
         <nav id="primary-navigation" className={`primary-nav${open ? " is-open" : ""}`} aria-label="Primary">
-          <Link to="/itinerary" className="mobile-plan">Plan Your Day →</Link>
+          <Link to="/plan-your-visit" className="mobile-plan">Plan Your Visit →</Link>
           {NAV_LINKS.map((link) => (
             <NavLink
               key={link.to}
@@ -50,8 +50,8 @@ export default function Header() {
             </NavLink>
           ))}
         </nav>
-        <Link to="/itinerary" className="btn btn-solid header-cta">
-          Plan Your Day
+        <Link to="/plan-your-visit" className="btn btn-solid header-cta">
+          Plan Your Visit
         </Link>
       </div>
     </header>

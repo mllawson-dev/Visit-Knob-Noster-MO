@@ -1,41 +1,19 @@
 import { Link } from "react-router-dom";
-import Stamp from "./Stamp";
+import EditorialPhoto from "./EditorialPhoto";
+import "./PageHero.css";
 
-export default function PageHero({
-  variant = "poster",
-  crumb,
-  title,
-  children,
-  stampLines,
-  scene,
-  photo,
-  photoAlt = "",
-  photoCredit,
-  photoCreditUrl,
-}) {
+export default function PageHero({ crumb, title, children, photo, action }) {
   return (
-    <section className={`page-hero page-hero--${variant}`}>
-      {photo && (
-        <>
-          <div className="hero-photo" style={{ backgroundImage: `url(${photo})` }} role="img" aria-label={photoAlt} />
-          <div className={`hero-photo-tint hero-photo-tint--${variant}`} />
-          <div className="hero-photo-scrim" />
-        </>
-      )}
-      <div className="wrap">
-        <p className="crumb">
-          <Link to="/">Visit Knob Noster</Link> &middot; {crumb}
-        </p>
-        <h1 tabIndex="-1">{title}</h1>
-        <p className="lede">{children}</p>
+    <section className={`page-hero editorial-hero${photo ? " editorial-hero--photo" : ""}`}>
+      <div className="wrap editorial-hero-grid">
+        <div className="editorial-hero-copy">
+          <p className="crumb"><Link to="/">Visit Knob Noster</Link><span aria-hidden="true">/</span>{crumb}</p>
+          <h1 tabIndex="-1">{title}</h1>
+          <p className="lede">{children}</p>
+          {action}
+        </div>
+        {photo && <EditorialPhoto photo={photo} eager className="editorial-hero-photo" sizes="(max-width: 800px) calc(100vw - 40px), (max-width: 1200px) 48vw, 580px" />}
       </div>
-      {photoCredit && (
-        <a className="photo-credit" href={photoCreditUrl} target="_blank" rel="noreferrer">
-          Photo: {photoCredit}
-        </a>
-      )}
-      {stampLines && <Stamp lines={stampLines} className="badge-stamp" />}
-      {scene}
     </section>
   );
 }

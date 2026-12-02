@@ -56,3 +56,6 @@
  .town-business h3 { font-size: 26px; }
  .directory-footnote .editorial-link { margin-top: 12px; }
 }
+.coffee-field-note { border-block: 1px solid var(--rust-ink); padding: 32px 0; color: var(--rust-ink); }
+.coffee-field-note p:not(.kicker) { font: 600 clamp(38px, 5vw, 62px)/1.08 var(--font-poster); letter-spacing: -.04em; }
+.coffee-field-note > span { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }

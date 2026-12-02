@@ -243,128 +243,6 @@ h2.section-title {
   .ticket-cell .tv { font-size: 22px; }
 }
 
-/* ---------- duotone photo overlay system ---------- */
-.hero-photo {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-size: cover;
-  background-position: center;
-  filter: none;
-}
-.hero-photo-tint {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-.hero-photo-tint--poster {
-  background: linear-gradient(135deg, var(--plum) 0%, var(--rust) 100%);
-  opacity: 0;
-}
-.hero-photo-tint--forest {
-  background: linear-gradient(150deg, var(--sage-deepest) 0%, var(--sage) 100%);
-  opacity: 0;
-}
-.hero-photo-tint--brick {
-  background: var(--forest);
-  opacity: 0;
-}
-.hero-photo-tint--midnight {
-  background: linear-gradient(160deg, var(--plum) 0%, var(--midnight-2) 100%);
-  opacity: 0;
-}
-.hero-photo-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(180deg, rgba(23, 15, 38, 0.32) 0%, rgba(23, 15, 38, 0.74) 100%);
-}
-.photo-credit {
-  position: absolute;
-  z-index: 6;
-  right: 0;
-  bottom: 0;
-  color: rgba(255, 255, 255, 0.88);
-  background: rgba(23, 15, 38, 0.72);
-  padding: 5px 8px;
-  font-size: 10px;
-  line-height: 1.2;
-  text-decoration: none;
-}
-.photo-credit:hover { color: #fff; text-decoration: underline; }
-
-/* ---------- page hero (shared shape, color set per page) ---------- */
-.page-hero {
-  color: var(--cream);
-  padding: 64px 0 56px;
-  position: relative;
-  overflow: hidden;
-}
-.page-hero .wrap {
-  position: relative;
-  z-index: 3;
-}
-.page-hero--poster {
-  background: var(--forest);
-}
-.page-hero--forest {
-  background: var(--forest);
-  padding-bottom: 56px;
-}
-.page-hero--brick {
-  background: var(--forest);
-  padding-bottom: 0;
-}
-.page-hero .crumb {
-  font-family: var(--font-stamp);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  opacity: 0.85;
-  margin-bottom: 18px;
-}
-.page-hero .crumb a {
-  text-decoration: none;
-  color: var(--cream);
-}
-.page-hero .crumb a:hover {
-  text-decoration: underline;
-}
-.page-hero h1 {
-  font-family: var(--font-poster);
-  font-weight: 600;
-  text-transform: none;
-  font-size: clamp(40px, 7.6vw, 86px);
-  line-height: 1.15;
-  margin: 0 0 18px;
-}
-.page-hero .lede {
-  font-size: 16.5px;
-  max-width: 52ch;
-  line-height: 1.65;
-  color: rgba(246, 239, 220, 0.92);
-  margin: 0;
-}
-.page-hero .badge-stamp {
-  position: absolute;
-  right: 36px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 112px;
-  height: 112px;
-  font-size: 10px;
-  color: var(--cream);
-  opacity: 0.9;
-  z-index: 3;
-}
-@media (max-width: 760px) {
-  .page-hero .badge-stamp {
-    display: none;
-  }
-}
 
 /* ---------- CTA strip ---------- */
 .cta {
@@ -404,12 +282,9 @@ h2.section-title {
 .btn { text-transform: none; letter-spacing: 0; font-size: 14px; border-radius: 2px; transition: background-color .2s, color .2s; }
 .section-head { max-width: 740px; }
 h2.section-title { line-height: 1.12; letter-spacing: -.035em; }
-.page-hero h1 { line-height: 1.08; letter-spacing: -.04em; max-width: 900px; }
-.page-hero .badge-stamp { display: none; }
-.page-hero { padding: 76px 0; }
 .stamp { border-radius: 0; border-width: 1px; }
 .stamp::before { display: none; }
-@media(max-width: 640px) { section { padding: 60px 0; } .page-hero { padding: 52px 0; } }
+@media(max-width: 640px) { section { padding: 60px 0; } }
 
 h1:focus { outline: none; }
 .resource-card { border: 1px solid var(--line); box-shadow: none; background: var(--cream-2); }
@@ -419,8 +294,6 @@ h1:focus { outline: none; }
 .ticket-strip .wrap { background-image: none; }
 .ticket-cell { border-right: 1px solid rgba(245,241,231,.2); }
 .ticket-cell:last-child { border-right: none; }
-.hero-photo-scrim { background: linear-gradient(90deg,rgba(17,39,27,.8),rgba(17,39,27,.3)); }
-.page-hero .photo-credit { font-size: 11px; line-height: 1.5; background: rgba(20,35,27,.88); padding: 6px 10px; }
 @media(max-width: 700px) {
  .item-card p, .trail-card p, .split-card p, .split-card li, .season-card p, .history p, .stay-card p, .know-item p, .faq-card p, .day-row p { font-size: 16px; line-height: 1.75; }
  .item-meta .m, .trail-meta .m { font-size: 13px; }
@@ -434,3 +307,6 @@ h1:focus { outline: none; }
 
 .section-head p.kicker { color: var(--rust-ink); }
 .section-head p.kicker--gold { color: var(--gold); }
+.ticket-strip { background: var(--cream-2); color: var(--forest); }
+.ticket-cell .tk, .ticket-cell .tv { color: var(--rust-ink); }
+.ticket-cell { border-color: var(--line); }

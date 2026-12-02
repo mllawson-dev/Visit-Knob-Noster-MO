@@ -5,7 +5,7 @@ import "./UtilityPages.css";
 export default function Contact() {
   return (
     <div className="utility-page">
-      <PageHero variant="poster" crumb="Contact & Sources" title={<>Contact &<br />Sources</>}>
+      <PageHero crumb="Contact & Sources" title={<>Contact &<br />Sources</>}>
         Go straight to the organization that owns the latest business, park, or base information.
       </PageHero>
       <section className="utility-body"><div className="wrap utility-grid"><div className="utility-block">

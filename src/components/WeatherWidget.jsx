@@ -3,9 +3,10 @@ import WeatherIcon from "./WeatherIcon";
 import { FORECAST_URL, loadWeather, localDate } from "../data/weather";
 import "./WeatherWidget.css";
 
-function dayLabel(date) {
+function dayLabel(day) {
+  const { date } = day;
   const today = localDate(Date.now());
-  if (date === today) return "Today";
+  if (date === today) return !Number.isFinite(day.high) && Number.isFinite(day.low) ? "Tonight" : "Today";
   const tomorrow = new Date(`${today}T12:00:00-06:00`);
   tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
   if (date === localDate(tomorrow)) return "Tomorrow";
@@ -64,10 +65,10 @@ export default function WeatherWidget() {
             <div className="weather-forecast">
               {state.data.days.map((day) => (
                 <div className="weather-day" key={day.date} title={day.label}>
-                  <div className="wd-label">{dayLabel(day.date)}</div>
+                  <div className="wd-label">{dayLabel(day)}</div>
                   <WeatherIcon kind={day.kind} size={22} className="icon" />
-                  <div className="wd-hi" aria-label={`High ${temperature(day.high)}`}>{temperature(day.high)}</div>
-                  <div className="wd-lo" aria-label={`Low ${temperature(day.low)}`}>{temperature(day.low)}</div>
+                  {Number.isFinite(day.high) && <div className="wd-hi" aria-label={`High ${temperature(day.high)}`}>{temperature(day.high)}</div>}
+                  {Number.isFinite(day.low) && <div className="wd-lo" aria-label={`Low ${temperature(day.low)}`}>{temperature(day.low)}</div>}
                 </div>
               ))}
             </div>

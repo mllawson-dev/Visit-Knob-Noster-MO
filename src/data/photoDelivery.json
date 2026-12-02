@@ -1,0 +1,74 @@
+{
+  "prairie": {
+    "url": "/images/knob-noster-state-park-lake-fallback.jpg",
+    "srcSet": "/images/knob-noster-state-park-lake-640.webp 640w, /images/knob-noster-state-park-lake-1280.webp 1280w, /images/knob-noster-state-park-lake-2200.webp 2200w",
+    "avifSrcSet": "/images/knob-noster-state-park-lake-640.avif 640w, /images/knob-noster-state-park-lake-1280.avif 1280w, /images/knob-noster-state-park-lake-2200.avif 2200w",
+    "width": 2200,
+    "height": 1467,
+    "placeholder": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBQCdASocABMAPwFqsFGrJSSisBgIAWAgCWYAvzgLNQuGqe/uz5KKb/iPs0KM0HbAAP2gCb6EPJhF3K+ytMx53dXByFs7zAjuyZWNX/vNhx3fE6gqGMLHVf53S0S6W2kvSVAJyc/CF98cMnN8P6EbZYMJ/iU06JvVmAAA",
+    "color": "#969a7b"
+  },
+  "forestTrail": {
+    "url": "/images/knob-noster-state-park-kayaking-fallback.jpg",
+    "srcSet": "/images/knob-noster-state-park-kayaking-640.webp 640w, /images/knob-noster-state-park-kayaking-1280.webp 1280w, /images/knob-noster-state-park-kayaking-2200.webp 2200w",
+    "avifSrcSet": "/images/knob-noster-state-park-kayaking-640.avif 640w, /images/knob-noster-state-park-kayaking-1280.avif 1280w, /images/knob-noster-state-park-kayaking-2200.avif 2200w",
+    "width": 2200,
+    "height": 1467,
+    "placeholder": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASocABMAPwFsrE6rJiQvsAgB8CAJYwDKACK5u3PrYTAGrIgAAP7Z2+eouQbRL1TC87sMIkKornI9PJYVqxli+B3u3mgaXEp5mjYD6QJzCS7NLwv3FbAAAA==",
+    "color": "#696c3c"
+  },
+  "picnic": {
+    "url": "/images/knob-noster-state-park-picnic-fallback.jpg",
+    "srcSet": "/images/knob-noster-state-park-picnic-640.webp 640w, /images/knob-noster-state-park-picnic-1280.webp 1280w, /images/knob-noster-state-park-picnic-2200.webp 2200w",
+    "avifSrcSet": "/images/knob-noster-state-park-picnic-640.avif 640w, /images/knob-noster-state-park-picnic-1280.avif 1280w, /images/knob-noster-state-park-picnic-2200.avif 2200w",
+    "width": 2200,
+    "height": 1467,
+    "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASocABMAPwFkrU+rJSQiMBgMAWAgCUAZEwCl3oYwbbNze8QmgAD1TtydCMFTHPcXRtXuw57fBskIzOZKh0oiCY2L4LBJ9oz/tLXZOFDyuGSQAfi+kIMItelZc9A876Nt0wumAAAA",
+    "color": "#858d4f"
+  },
+  "woodland": {
+    "url": "/images/knob-noster-state-park-woodland-fallback.jpg",
+    "srcSet": "/images/knob-noster-state-park-woodland-640.webp 640w, /images/knob-noster-state-park-woodland-1280.webp 1280w, /images/knob-noster-state-park-woodland-2200.webp 2200w",
+    "avifSrcSet": "/images/knob-noster-state-park-woodland-640.avif 640w, /images/knob-noster-state-park-woodland-1280.avif 1280w, /images/knob-noster-state-park-woodland-2200.avif 2200w",
+    "width": 2200,
+    "height": 1467,
+    "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABwBACdASocABMAPwFurk8rJqQiMAgBYCAJYgAAPy4yzg9BwOCPk+c4zyVoOADUnkO3HmM1BxqPNpvf/+HXf39EeGi07ncCX78/Prr68NfCnbY/IDer9ImLXWq3XMpWGefG+wFDuJYjRUAA",
+    "color": "#a0a468"
+  },
+  "creek": {
+    "url": "/images/knob-noster-creek-fallback.jpg",
+    "srcSet": "/images/knob-noster-creek-640.webp 640w, /images/knob-noster-creek-1280.webp 1280w, /images/knob-noster-creek-2200.webp 2200w",
+    "avifSrcSet": "/images/knob-noster-creek-640.avif 640w, /images/knob-noster-creek-1280.avif 1280w, /images/knob-noster-creek-2200.avif 2200w",
+    "width": 2200,
+    "height": 1467,
+    "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwBACdASocABMAPwFurE8rJqQiMAgBYCAJZQDH5CG/SjnmCAaPFBQLdxl05SxHTzgA/tjwxj9nLhxiHtkI4zBK5RWkDnx0rhPPB7Otqsd4AEA2GmftS4az+Jv4+nMwxtFAAA==",
+    "color": "#39452e"
+  },
+  "lakeshore": {
+    "url": "/images/knob-noster-lakeshore-fallback.jpg",
+    "srcSet": "/images/knob-noster-lakeshore-640.webp 640w, /images/knob-noster-lakeshore-1280.webp 1280w, /images/knob-noster-lakeshore-2200.webp 2200w",
+    "avifSrcSet": "/images/knob-noster-lakeshore-640.avif 640w, /images/knob-noster-lakeshore-1280.avif 1280w, /images/knob-noster-lakeshore-2200.avif 2200w",
+    "width": 2200,
+    "height": 1467,
+    "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwBACdASocABMAPwForlGrJSQisBgIAWAgCUAY3oGMIiUwnX6JEGsMO4qwH8Qe4AAA/qkmiyumaPE2VaWJaqSdLEGBzekfz0x24xjEt60lYtUMBLspC9i5Hw/CE8NPkV4IoJxCCPrxop2CSB2FMAAA",
+    "color": "#676e42"
+  },
+  "butterfly": {
+    "url": "/images/knob-noster-butterfly-fallback.jpg",
+    "srcSet": "/images/knob-noster-butterfly-640.webp 640w, /images/knob-noster-butterfly-1280.webp 1280w, /images/knob-noster-butterfly-1803.webp 1803w",
+    "avifSrcSet": "/images/knob-noster-butterfly-640.avif 640w, /images/knob-noster-butterfly-1280.avif 1280w, /images/knob-noster-butterfly-1803.avif 1803w",
+    "width": 1803,
+    "height": 1352,
+    "placeholder": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwBQCdASocABUAPwFsr1ArJiQiqA1RYCAJZADFCy/BWzzKACdff0j1pcq94yUCe/HQ4wgwAPaOFxGqRPaY5tNcrRb4N4ZII2wLPqU1ltMVCce3C74CrL20YYTGZuu0ahBQCoZz8rQFzjW/+gM+9wrgDVIcLgl3VzBv/hxYZhBB23j1/g2oE/Ze/AA=",
+    "color": "#78713b"
+  },
+  "b2Sunset": {
+    "url": "/images/whiteman-b2-in-flight-fallback.jpg",
+    "srcSet": "/images/whiteman-b2-in-flight-640.webp 640w, /images/whiteman-b2-in-flight-1280.webp 1280w, /images/whiteman-b2-in-flight-2000.webp 2000w",
+    "avifSrcSet": "/images/whiteman-b2-in-flight-640.avif 640w, /images/whiteman-b2-in-flight-1280.avif 1280w, /images/whiteman-b2-in-flight-2000.avif 2000w",
+    "width": 2000,
+    "height": 1125,
+    "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAwCdASocABAAPwFsrU8rJiQiMAgBYCAJYgCdMoADOINi12GRipSAAPzNqx0ps645o+GmwSsFCSNCC+sDpHbrDYn3fs02WYAavXjSpjhCClSVx01SFtJ+hviAAAAA",
+    "color": "#a39574"
+  }
+}

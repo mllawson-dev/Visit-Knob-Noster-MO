@@ -6,7 +6,7 @@ import "./UtilityPages.css";
 export default function VisitorGuide() {
   return (
     <div className="utility-page">
-      <PageHero variant="poster" crumb="Visitor Guide" title={<>Visitor<br />Guide</>} stampLines={["Plan", "Print", "Go"]}>
+      <PageHero crumb="Visitor Guide" title={<>Visitor<br />Guide</>}>
         A compact, printable starting point built from current Chamber, Missouri State Parks, and Whiteman Air Force Base information.
       </PageHero>
       <section className="utility-body">
@@ -25,7 +25,7 @@ export default function VisitorGuide() {
               <h2>Know before you go</h2>
               <ul>
                 <li>Knob Noster sits along U.S. Route 50 between Warrensburg and Sedalia.</li>
-                <li>Knob Noster State Park covers 3,934.38 acres and has eight official trails.</li>
+                <li>Knob Noster State Park covers nearly 4,000 acres and has eight official trails.</li>
                 <li>Campsites 1–25 are reservable year-round; other sites and services operate seasonally.</li>
                 <li>A Missouri fishing permit is required when applicable.</li>
                 <li>Whiteman group tours require advance arrangements and remain subject to mission needs.</li>

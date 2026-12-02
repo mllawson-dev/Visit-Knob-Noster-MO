@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import EditorialPhoto from "../components/EditorialPhoto";
+import PageHero from "../components/PageHero";
 import { PHOTOS } from "../data/photos";
 import LocalOrientation from "../components/LocalOrientation";
 import SectionHead from "../components/SectionHead";
@@ -14,13 +14,9 @@ export default function Itinerary() {
 
   return (
     <>
-      <section className="itinerary-opening">
-        <div className="wrap">
-          <p className="kicker">The field guide / Suggested itineraries</p>
-          <div className="itinerary-opening-copy"><h1 tabIndex="-1">Your day.<br />Your kind of pace.</h1><p>A woodland morning, a local discovery, or a weekend under the trees. Choose a route and leave a little room to make it yours.</p></div>
-          <EditorialPhoto photo={PHOTOS.lodge} eager />
-        </div>
-      </section>
+      <PageHero crumb="Suggested itineraries" title={<>Your day.<br />Your kind of pace.</>} photo={PHOTOS.picnic}>
+        A woodland morning, a local discovery, or a weekend under the trees. Choose a route and leave a little room to make it yours.
+      </PageHero>
 
       <section className="itin-tabs">
         <div className="wrap">

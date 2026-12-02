@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import PageHero from "../components/PageHero";
 import EditorialPhoto from "../components/EditorialPhoto";
 import { PHOTOS } from "../data/photos";
 import { SOURCES } from "../data/sources";
@@ -12,21 +13,12 @@ export default function Downtown() {
   const coffee = DOWNTOWN_BUSINESSES[0];
   return (
     <div className="downtown-page">
-      <section className="downtown-intro">
-        <div className="wrap downtown-hero-grid">
-          <div className="downtown-hero-copy">
-            <p className="kicker">Around town / Knob Noster</p>
-            <h1 tabIndex="-1">A few blocks.<br />A little discovery.</h1>
-            <p>Come for a coffee. Stay for the shop you didn’t expect to find. Take your time around State Street.</p>
-            <a href="#businesses" className="btn btn-solid">Find your next stop <span aria-hidden="true">⟶</span></a>
-            <span className="downtown-field-note">Field guide 01 / The local side of town</span>
-          </div>
-          <EditorialPhoto photo={PHOTOS.jacksLegacy} eager className="downtown-hero-photo" />
-        </div>
-      </section>
+      <PageHero crumb="Around town" title={<>A few blocks.<br />A little discovery.</>} action={<a href="#businesses" className="btn btn-solid">Find your next stop ⟶</a>}>
+        Come for a coffee. Stay for the shop you didn’t expect to find. Take your time around State Street.
+      </PageHero>
       <section className="coffee-story">
         <div className="wrap coffee-story-grid">
-          <EditorialPhoto photo={PHOTOS.coffeeExterior} className="photo-portrait" />
+          <div className="coffee-field-note"><p className="kicker">The local rhythm</p><p>Pull up a chair.<br />Stay a little longer.</p><span>Knob Noster, Missouri</span></div>
           <div>
             <p className="kicker">One good place to begin</p>
             <h2>A coffee.<br />A conversation.<br />A slower morning.</h2>

@@ -100,3 +100,4 @@
 @media(max-width: 700px) { .itinerary-opening-copy { display: block; } .itinerary-opening-copy > p { margin-top: 24px; } .itinerary-opening .destination-photo { height: 240px; } }
 
 .tab-btn[aria-selected="true"] .tb-dur, .tab-btn[aria-selected="true"] .tb-sub { opacity: 1; }
+.itinerary-note { border-left: 4px solid var(--rust); padding-left: 24px; color: var(--rust-ink); font-size: 18px; }

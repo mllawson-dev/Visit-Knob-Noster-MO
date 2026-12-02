@@ -5,7 +5,7 @@ import "./UtilityPages.css";
 export default function Accessibility() {
   return (
     <div className="utility-page">
-      <PageHero variant="poster" crumb="Accessibility" title="Accessibility">
+      <PageHero crumb="Accessibility" title="Accessibility">
         This concept site is designed to be usable by keyboard, screen reader, zoom, and reduced-motion users.
       </PageHero>
       <section className="utility-body"><div className="wrap utility-grid"><div className="utility-block">

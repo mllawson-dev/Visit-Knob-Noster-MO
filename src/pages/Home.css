@@ -114,3 +114,27 @@
  .destination-home .destination-lede, .destination-home .place-intro p, .destination-home .day-out-heading p, .destination-home .day-out-stops li > p:not(.stop-duration), .destination-home .discoveries-grid > div > p:not(.kicker) { font-size: 16px; line-height: 1.75; }
  .destination-home .chapter, .destination-home .field-label { font-size: 11px; }
 }
+/* The chapter sequence is the only numbered system on the homepage. */
+.destination-home .chapter { color: var(--rust-ink); }
+.destination-home .day-out .chapter { color: var(--gold); }
+.day-out-stops .town-note { padding: 24px; height: 210px; }
+.town-note strong { font: 600 clamp(28px, 3vw, 36px)/1.06 var(--font-poster); letter-spacing: -.03em; }
+.town-note > span:last-child { font-size: 12px; }
+.local-shop-feature { border-left: 4px solid var(--rust); padding-left: 24px; margin-top: 36px; }
+.destination-home .detour { background: var(--rust-ink); color: var(--cream); padding: 64px 0 36px; }
+.detour-grid { grid-template-columns: 1fr; gap: 32px; }
+.detour h2 { font-size: clamp(42px, 5vw, 64px); }
+.detour h2 br { display: none; }
+.detour-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border: 0; padding: 0; }
+.detour-links a { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; min-height: 128px; padding: 24px 0; border-block: 1px solid rgba(245,241,231,.5); font-size: 20px; font-weight: 500; }
+.detour-links a span { color: inherit; }
+.detour-links .detour-icon { grid-column: 1 / -1; font-size: 30px; line-height: 1; }
+.detour-route { display: block; width: 100%; height: 55px; fill: var(--rust-ink); stroke: var(--cream); stroke-width: 2; }
+@media(max-width: 700px) {
+ .day-out-stops .town-note { height: 240px; }
+ .detour-links { grid-template-columns: 1fr; gap: 0; }
+ .detour-links a { display: flex; min-height: 86px; border-bottom: 0; }
+ .detour-links a:last-child { border-bottom: 1px solid rgba(245,241,231,.5); }
+ .detour-links .detour-icon { min-width: 34px; }
+ .detour-links a > span:last-child { margin-left: auto; }
+}

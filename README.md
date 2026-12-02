@@ -1,96 +1,53 @@
 # Visit Knob Noster
 
-## How to see the site
+An independent visitor-guide portfolio concept built with React 19, React Router, Vite, and plain CSS. Visitor facts link to the Chamber, Knob Noster State Park, and Whiteman Air Force Base for current details.
 
-1. Run `npm install`.
-2. Run `npm run dev`.
-3. Open the local address shown in the terminal.
+## Development
 
-For a production check, run `npm run lint` and `npm run build`.
+Use Node 24 and the committed lockfile:
 
-## Content and source policy
+```sh
+npm ci
+npm run dev
+```
 
-This is an independent portfolio concept, not an official tourism authority website. Visitor facts and destinations were checked against the Knob Noster Chamber of Commerce, Missouri State Parks, the U.S. Air Force, the Missouri Department of Conservation, and the U.S. Census. Hours, access rules, events, weather, and conditions can change; the interface sends visitors to the responsible official source for final confirmation.
+Checks:
 
-Local photography:
+```sh
+npm run lint
+npm test
+npm run test:weather
+npm run build
+npm run test:e2e -- --workers=2
+```
 
-- Original four Knob Noster State Park images: Missouri State Parks, public domain, archived through Wikimedia Commons. Additional official-gallery images are tracked separately below; the site owner confirmed reuse permission on December 1, 2026.
-- B-2 Spirit image: U.S. Air Force photo by Airman 1st Class Hailey Farrell, public domain, via DVIDS.
+On macOS 13, use the installed Chrome browser with `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e -- --workers=2`. CI installs Chromium on Linux. Browser tests build the app and start an isolated preview on port 4175; `PLAYWRIGHT_PORT` can override it.
 
-## Before a public launch
+## Editorial design and photographs
 
-- Confirm the final production domain, then add canonical URLs, an XML sitemap, `llms.txt`, and absolute social-sharing image URLs.
-- Confirm brand ownership and authorization to present the concept as an official visitor site.
-- Recheck all business listings, park rules, tour requirements, and seasonal details immediately before launch.
-- Add a 1200×630 social-sharing image after the domain and approved brand identity are final.
+`PageHero` supplies the shared light editorial opening. Things to Do, State Park, Plan Your Visit, and Itinerary use a photo panel; Downtown and the utility pages use the same typography without a substitute destination photograph. Downtown remains an address book with filters, business pages, directions, and phone links. New high-resolution shop photographs are the next content improvement.
 
-## Redesign photography sources
+Photo descriptions and rights are in `src/data/photos.js`; responsive delivery properties are in `src/data/photoDelivery.json`. `EditorialPhoto` serves AVIF, WebP, then JPEG, with explicit dimensions, a blurred thumbnail/dominant-color background, visible attribution, eager hero loading, and lazy loading below the fold. All 24 AVIF variants are under 250KB. Larger WebP and JPEG compatibility fallbacks can exceed that budget.
 
-Park captions use the destination name **Knob Noster State Park**. The underlying public-domain images were published by Missouri State Parks and archived on Wikimedia Commons. New images: [picnic area](https://commons.wikimedia.org/wiki/File:KnobNoster-2.jpg), [woodland](https://commons.wikimedia.org/wiki/File:KnobNoster-3.jpg).
+- Four park originals are public domain via Wikimedia Commons: [lake](https://commons.wikimedia.org/wiki/File:KnobNoster-1.jpg), [kayaking](https://commons.wikimedia.org/wiki/File:KnobNoster-4.jpg), [picnic area](https://commons.wikimedia.org/wiki/File:KnobNoster-2.jpg), and [woodland](https://commons.wikimedia.org/wiki/File:KnobNoster-3.jpg).
+- The [official Knob Noster State Park gallery](https://mostateparks.com/park/knob-noster-state-park) supplied creek, lakeshore, and butterfly images. The owner confirmed reuse permission on December 1, 2026. Records say `owner-confirmed`; no license agreement was supplied. Captions use **Knob Noster State Park**.
+- The airborne Whiteman B-2 is [U.S. Air Force / Senior Airman Noah D. Coger, public domain via DVIDS](https://www.dvidshub.net/image/7520829/b-2-bombers-train-with-luke-afb-fighters). The photograph was taken over Luke AFB, Arizona; the alt text identifies this location.
+- The watermarked Coffee Sknobs image and MenuTuff storefront image have been removed, along with unused legacy exports. No stock image substitutes for a local business.
 
-Local preview shop photographs:
+The final photo loading checks verify successful decoding, modern formats, and no repeated photo on each main page. See [the refinement review](docs/editorial-refinement.md) for the eleven requested changes and asset measurements.
 
-- `public/images/jacks-legacy-storefront.jpg`: Jack’s Legacy storefront, sourced from https://menutuff.com/pizza-restaurants/jacks-legacy-7431 (reuse permission confirmed by the site owner on December 1, 2026; original photographer and license terms not supplied).
-- `public/images/coffee-sknobs.jpg`: Coffee Sknobs anniversary photo, sourced from the Chamber feature https://www.knchamber.org/post/coffee-sknobs-7-years-of-serving-coffee-community-and-connection (reuse permission confirmed by the site owner on December 1, 2026; license terms not supplied).
+## Weather and visitor content
 
-The site owner confirmed reuse permission for the shop and additional park-gallery photographs on December 1, 2026. Image records use `rights: "owner-confirmed"` and retain their source captions. This records the owner’s confirmation; no license text or photographer agreement was supplied.
+`src/data/weather.js` discovers the local NWS forecast and uses KSZL observations for temperature. Requests are shared and cached in memory for ten minutes, refresh every ten minutes, and have an eight-second limit. Observation and forecast failures are independent, with retry and official forecast links. The remaining overnight period says Tonight and omits its unavailable high. Missing readings never become zero.
 
-Live weather remains on Plan Your Visit and is also displayed on the redesigned homepage using the National Weather Service widget.
+`FEATURED_STOPS` supplies the shared homepage/day-trip route. Durations are suggestions. Both maps are orientation diagrams, not driving routes; live directions open Google Maps. Business contacts were checked against the Chamber directory on November 30, 2026; visitors should confirm hours with each business.
 
-## Weather
+## Hosting
 
-`src/data/weather.js` uses NWS `/points` discovery for the local forecast and KSZL (Whiteman AFB) for observed temperature. Requests are shared across widget instances; complete responses are cached in memory for ten minutes and widgets refresh every ten minutes. Each request has an eight-second limit. A failed observation does not hide a successful forecast, and vice versa. Missing values render as unavailable; observations older than two hours are labeled as the last available reading. No API key or server proxy is required.
+- GitHub: https://github.com/mllawson-dev/Visit-Knob-Noster-MO ; production branch `main`.
+- Vercel project: `visit-knob-noster-mo` in Michael Lawson's projects; Node 24, Vite, `npm run build`, output `dist`.
+- Production: https://visit-knob-noster-mo.vercel.app . The Hostinger portfolio links to this origin; it does not host this app.
+- `vercel.json` provides the SPA fallback and security headers, including NWS access in the CSP. Preview protection remains unchanged.
+- If a custom domain is chosen, update `index.html`, `src/components/Layout.jsx`, `public/sitemap.xml`, and `public/robots.txt` together.
 
-Validation: `node --test tests/weather.test.js`, `npm run lint`, `npm run build`.
-
-## Creative review implementation
-
-- Downtown now features photography, a filtered address book with outbound business links, Google Maps directions, and tap-to-call numbers. Contacts were rechecked against https://www.knchamber.org/member-directory on November 30, 2026. Older Meyer's Market and In The Attic entries were replaced with current directory entries for Drew’s Bike Shop and Sparrow’s Nest; no closure is inferred from their absence. Always Vintage's address was updated to 103 S State Street.
-- `FEATURED_STOPS` in `src/data/itineraries.js` is the shared homepage/day-trip route. Durations are suggested time allowances, not measured travel times.
-- `LocalOrientation` is a schematic only. Connections are not driving routes; directions links open Google Maps. Whiteman links lead to official tour guidance.
-- The official park gallery supplied `knob-noster-creek.jpg` (knobnoster4_15420046695_o.jpg), `knob-noster-lakeshore.jpg` (knobnoster7_15419703292_o.jpg), `knob-noster-butterfly.jpg` (knobnoster8_15233364830_o.jpg), and `knob-noster-lodge.jpg` (knobnoster3_15233455028_o.jpg): https://mostateparks.com/park/knob-noster-state-park . New gallery images retain a source link; reuse permission for these files was confirmed by the site owner on December 1, 2026.
-- `coffee-sknobs-exterior.jpg` comes from https://katytrailcreations.com/2025/04/26/coffee-sknobs-a-coffee-shop/ (image `sknobs.jpeg`). The photographer's visible watermark is retained, and the portrait is displayed uncropped with source attribution. Reuse permission was confirmed by the site owner on December 1, 2026; source attribution and the visible watermark are retained.
-- Shared editorial photos include native dimensions and a 600px responsive JPEG variant where appropriate. Existing JPEGs were retained to avoid adding an image-processing dependency.
-- Pre-review source backup: `outputs/design-review-backup/source-before-review.tgz`.
-
-## Final QA — December 1, 2026
-
-Production preview (`npm run preview -- --host 127.0.0.1 --port 4173`) was checked at 375px across all nine public routes and a not-found route. Each had one page heading, route-specific title, no horizontal overflow, no empty link labels, and no missing image alt attributes. This is an accessibility spot-check, not a full conformance audit. Primary text and solid-action colors were measured at 10.41:1 (forest/ivory) and 4.53:1 (rust/ivory).
-
-Mobile navigation now closes with Escape and returns focus to its toggle. The favicon uses the approved forest/ivory/rust palette. Weather parser/service tests, lint, and production build are the required local checks.
-
-Deployment still needs the owner-selected host and production domain. Configure SPA fallback so direct visits to `/downtown`, `/itinerary`, and the other client routes load the app; Vite preview's fallback does not prove a production host is configured. Canonical URLs, sitemap, and absolute sharing metadata must use that real domain. No public deployment has been performed.
-
-Photo permission update, December 1, 2026: the site owner confirmed reuse permission for the shop and additional park-gallery photographs and requested that the current images be kept. Source records identify this as owner confirmation, separately from the original public-domain photographs.
-
-## GitHub → Vercel → portfolio
-
-Existing targets confirmed December 1, 2026:
-
-- Repository: https://github.com/mllawson-dev/Visit-Knob-Noster-MO (default branch `main`).
-- Vercel project: `visit-knob-noster-mo` in `Michael Lawson's projects`.
-- Assigned production domain: https://visit-knob-noster-mo.vercel.app . Canonical, Open Graph, robots, and sitemap URLs use this origin. Update `index.html`, `src/components/Layout.jsx`, `public/sitemap.xml`, and `public/robots.txt` together if a custom domain is later chosen.
-- Vercel framework: Vite; Node 24.x; build `npm run build`; output `dist`.
-- The Hostinger portfolio should link to the Vercel production URL; no Hostinger deployment or DNS changes are needed for that link.
-
-`vercel.json` retains the SPA rewrite and security headers. Its CSP now permits `https://api.weather.gov`, matching the NWS widget, rather than the retired Open-Meteo provider. Source/backups/screenshots, dependencies, builds, local environment files, and Vercel state are excluded by `.gitignore`.
-
-The redesign is integrated on `redesign/editorial-field-guide` from the existing repository, preserving its Vitest/Playwright setup and locked dependencies. CI uses Node 24, runs lint, unit/data tests, weather service tests, and desktop/phone browser and axe accessibility checks. React Router was patched within the existing 7.18 series to resolve install-time advisories. No production promotion or deployment-protection change is included.
-
-For local macOS 13 verification, bundled Chromium is unsupported by this Playwright release. With Google Chrome installed, run `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`; CI continues to install the supported bundled Chromium on Linux. Tests use isolated port 4175 and never reuse an unrelated preview server.
-
-The project currently reports Vercel Authentication protection for non-custom domains. Verify anonymous access before placing the portfolio link; deployment access settings have not been changed. The owner’s image reuse confirmation is recorded above.
-
-Metadata limits: this is a client-rendered SPA. The HTML has homepage sharing metadata; route canonical/title updates run in the browser. Social crawlers that do not execute JavaScript may show the homepage card on deep links. Per-route social cards require prerendering or server rendering.
-
-## Integration verification
-
-The `redesign/editorial-field-guide` integration passed on Node 24.23.0:
-
-- `npm run lint` and `git diff --check`.
-- `npm test`: 77 unit/data checks.
-- `npm run test:weather`: 7 weather-service checks.
-- `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e -- --workers=2`: 89 browser/accessibility checks passed, with 3 device-specific skips, including axe scans of every route and the not-found page on desktop and phone.
-- Production build succeeded as part of the browser suite; the patched dependency install reported zero npm audit vulnerabilities.
-
-Muted weather/footer text, selected-tab text, rust text on darker ivory, and business-link accessible names were corrected to satisfy the preserved accessibility checks. The decorative rust accent remains; `--rust-ink` supplies the darker text color.
+This is a client-rendered SPA. Route titles and canonicals update in the browser; social crawlers that do not execute JavaScript may show homepage metadata on deep links. Per-route social cards require prerendering or server rendering.

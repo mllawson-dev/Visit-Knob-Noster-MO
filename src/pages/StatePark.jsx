@@ -8,7 +8,7 @@ import { SOURCES } from "../data/sources";
 import "./StatePark.css";
 
 const STATS = [
-  { label: "Acreage", value: "3,934.38 Acres" },
+  { label: "Acreage", value: "Nearly 4,000 acres" },
   { label: "Trails", value: "8 Official Trails" },
   { label: "Lakes", value: "Buteo & Clearfork" },
   { label: "State Park Since", value: "1946" },
@@ -20,15 +20,11 @@ export default function StatePark() {
   return (
     <>
       <PageHero
-        variant="forest"
         crumb="State Park"
         title={<>Knob Noster<br />State Park</>}
-        photo={PHOTOS.forestTrail.url}
-        photoAlt={PHOTOS.forestTrail.alt}
-        photoCredit={PHOTOS.forestTrail.credit}
-        photoCreditUrl={PHOTOS.forestTrail.creditUrl}
+        photo={PHOTOS.forestTrail}
       >
-        3,934.38 acres of oak-hickory woods, savanna, and prairie folded around the meandering Clearfork Creek
+        Nearly 4,000 acres of oak-hickory woods, savanna, and prairie folded around the meandering Clearfork Creek
         — a quiet green half to a town best known for the sky above it.
       </PageHero>
 

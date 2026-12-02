@@ -40,7 +40,7 @@ export default function Footer() {
                 <Link to="/plan-your-visit#route">Getting Here</Link>
               </li>
               <li>
-                <Link to="/plan-your-visit">Where to Stay</Link>
+                <Link to="/plan-your-visit#stay">Where to Stay</Link>
               </li>
               <li>
                 <Link to="/itinerary">Suggested Itineraries</Link>

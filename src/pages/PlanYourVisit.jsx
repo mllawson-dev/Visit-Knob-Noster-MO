@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
+import { PHOTOS } from "../data/photos";
+import Route50Diagram from "../components/Route50Diagram";
 import TicketStrip from "../components/TicketStrip";
 import SectionHead from "../components/SectionHead";
 import WeatherWidget from "../components/WeatherWidget";
@@ -17,7 +19,7 @@ const STATS = [
 export default function PlanYourVisit() {
   return (
     <>
-      <PageHero variant="poster" crumb="Plan Your Visit" title={<>Plan Your<br />Visit</>} stampLines={["Est.", "1856", "•"]}>
+      <PageHero photo={PHOTOS.lakeshore} crumb="Plan Your Visit" title={<>Plan Your<br />Visit</>}>
         Everything you need to get here, find a place to sleep, and time your trip right — from a two-hour Kansas
         City day trip to a full weekend on the prairie.
       </PageHero>
@@ -40,8 +42,7 @@ export default function PlanYourVisit() {
           <div>
             <SectionHead kicker="Getting here" title="Right on Route 50" />
             <p style={{ fontSize: "16px", lineHeight: 1.65, color: "#4C4038", marginBottom: "24px", marginTop: "-24px" }}>
-              Knob Noster sits directly on U.S. Route 50, about nine miles east of Warrensburg and eleven miles west
-              of Sedalia — an easy stop for anyone crossing Missouri, and a straightforward day trip from Kansas
+              Knob Noster sits directly on U.S. Route 50, between Warrensburg and Sedalia — an easy stop for anyone crossing Missouri, and a straightforward day trip from Kansas
               City.
             </p>
             <div className="route-list">
@@ -60,53 +61,11 @@ export default function PlanYourVisit() {
             </p>
             <a className="btn btn-outline-ink" href={SOURCES.directions} target="_blank" rel="noreferrer">Open live directions &rarr;</a>
           </div>
-          <div className="route-map" aria-hidden="true">
-            <svg viewBox="0 0 460 380" width="100%">
-              <circle cx="90" cy="70" r="7" fill="#211935" />
-              <text x="104" y="66" fontFamily="Libre Franklin" fontWeight="700" fontSize="13" fill="#241C1C">
-                Kansas City
-              </text>
-              <text x="104" y="82" fontFamily="Libre Franklin" fontSize="10.5" fill="#6B6156">
-                68 mi
-              </text>
-
-              <circle cx="360" cy="60" r="6" fill="#211935" />
-              <text x="278" y="56" fontFamily="Libre Franklin" fontWeight="700" fontSize="13" fill="#241C1C">
-                Columbia
-              </text>
-              <text x="322" y="72" fontFamily="Libre Franklin" fontSize="10.5" fill="#6B6156">
-                85 mi
-              </text>
-
-              <circle cx="150" cy="230" r="6" fill="#211935" />
-              <text x="60" y="252" fontFamily="Libre Franklin" fontWeight="700" fontSize="13" fill="#241C1C">
-                Warrensburg
-              </text>
-
-              <circle cx="330" cy="235" r="6" fill="#211935" />
-              <text x="342" y="252" fontFamily="Libre Franklin" fontWeight="700" fontSize="13" fill="#241C1C">
-                Sedalia
-              </text>
-
-              <circle cx="240" cy="220" r="10" fill="#C6572E" />
-              <text x="196" y="205" fontFamily="Source Serif 4" fontWeight="800" fontSize="16" fill="#C6572E" letterSpacing="0.02em">
-                KNOB NOSTER
-              </text>
-
-              <path d="M90 70 Q160 150 240 220" stroke="#C6572E" strokeWidth="1.4" fill="none" strokeDasharray="5 5" opacity="0.7" />
-              <path d="M360 60 Q310 150 240 220" stroke="#C6572E" strokeWidth="1.4" fill="none" strokeDasharray="5 5" opacity="0.7" />
-              <path d="M150 230 L240 220" stroke="#C6572E" strokeWidth="1.4" fill="none" strokeDasharray="5 5" opacity="0.7" />
-              <path d="M330 235 L240 220" stroke="#C6572E" strokeWidth="1.4" fill="none" strokeDasharray="5 5" opacity="0.7" />
-
-              <text x="20" y="340" fontFamily="Libre Franklin" fontSize="10.5" fill="#8A8069" letterSpacing="0.06em">
-                NOT TO SCALE — FOR ORIENTATION ONLY
-              </text>
-            </svg>
-          </div>
+          <Route50Diagram />
         </div>
       </section>
 
-      <section className="stay">
+      <section className="stay" id="stay">
         <div className="wrap">
           <SectionHead kicker="Where to stay" title="Camp, or bunk nearby">
             Camp inside the state park or compare lodging in nearby Warrensburg and Sedalia. Travel times and room

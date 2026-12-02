@@ -165,3 +165,21 @@
   color: #4c4038;
   margin: 0;
 }
+.route-50-diagram { margin: 0; padding: clamp(12px, 2vw, 28px); color: var(--forest); }
+.route-50-diagram svg { display: block; width: 100%; overflow: visible; }
+.route50-main { stroke: var(--forest); stroke-width: 3; fill: none; }
+.route50-branch { stroke: var(--forest); stroke-width: 2; stroke-dasharray: 5 6; fill: none; }
+.route50-stops { fill: var(--cream); stroke: var(--forest); stroke-width: 2; }
+.route50-town { fill: var(--rust); }
+.route50-labels { font: 600 18px var(--font-body); fill: var(--forest); }
+.route50-highlight { font: 600 28px var(--font-poster); fill: var(--rust-ink); }
+.route50-small { font: 500 11px var(--font-body); fill: var(--forest); letter-spacing: .04em; }
+.route-50-diagram rect { fill: var(--cream); stroke: var(--forest); }
+.route50-shield { font: 600 18px var(--font-body); fill: var(--forest); }
+.route-50-diagram figcaption { border-top: 1px solid var(--line); padding-top: 16px; font-size: 12px; line-height: 1.7; }
+@media(max-width: 600px) {
+ .route50-labels { font-size: 24px; }
+ .route50-small { display: none; }
+ .route50-shield { font-size: 22px; }
+ .route50-highlight { font-size: 32px; }
+}
