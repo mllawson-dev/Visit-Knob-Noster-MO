@@ -9,6 +9,7 @@ export const CATEGORIES = [
 export const THINGS_TO_DO = [
   {
     num: "01",
+    to: "/state-park",
     category: "outdoors",
     title: "Choose a State Park Trail",
     description:
@@ -17,6 +18,7 @@ export const THINGS_TO_DO = [
   },
   {
     num: "02",
+    source: "whitemanAccess",
     category: "only-here",
     title: "Experience Whiteman's Aviation Community",
     description:
@@ -25,6 +27,7 @@ export const THINGS_TO_DO = [
   },
   {
     num: "03",
+    to: "/downtown#lost-art",
     category: "downtown",
     title: "Pull a Pint at Lost Art Taproom",
     description:
@@ -33,14 +36,16 @@ export const THINGS_TO_DO = [
   },
   {
     num: "04",
+    to: "/downtown#always-vintage",
     category: "downtown",
     title: "Browse the Antique Shops",
     description:
       "Downtown's storefronts hold generations of Johnson County history — furniture, postcards, and a few genuine finds.",
-    meta: ["Free to browse", "Tue–Sat", "Downtown Knob Noster"],
+    meta: ["Check opening hours", "Downtown Knob Noster"],
   },
   {
     num: "05",
+    source: "chamber",
     category: "seasonal",
     title: "Check the Community Calendar",
     description:
@@ -49,6 +54,7 @@ export const THINGS_TO_DO = [
   },
   {
     num: "06",
+    source: "stateParkCamping",
     category: "outdoors",
     title: "Camp Under a Big Missouri Sky",
     description:
@@ -57,6 +63,7 @@ export const THINGS_TO_DO = [
   },
   {
     num: "07",
+    to: "/state-park",
     category: "outdoors",
     title: "Fish the Clearfork & Lakes",
     description:
@@ -65,6 +72,7 @@ export const THINGS_TO_DO = [
   },
   {
     num: "08",
+    source: "whitemanTours",
     category: "only-here",
     title: "Request an Official Base Tour",
     description:
@@ -73,14 +81,16 @@ export const THINGS_TO_DO = [
   },
   {
     num: "09",
+    to: "/downtown#sparrows-nest",
     category: "downtown",
-    title: "Browse Meyer's Market",
+    title: "Browse a Local Bookstore",
     description:
-      "This locally owned general store sits in the heart of the State Street business cluster and carries an ever-changing mix of goods.",
-    meta: ["108 N State St", "Downtown Knob Noster"],
+      "Make time for a browse at Sparrow’s Nest Christian Book Store on North State Street.",
+    meta: ["110 N State St", "Downtown Knob Noster"],
   },
   {
     num: "10",
+    to: "/itinerary",
     category: "seasonal",
     title: "Pair the Park With a Downtown Stop",
     description:

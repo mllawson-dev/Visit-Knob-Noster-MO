@@ -1,3 +1,6 @@
+import { Link } from "react-router-dom";
+import EditorialPhoto from "./EditorialPhoto";
+import { PHOTOS } from "../data/photos";
 import "./DayTimeline.css";
 
 export default function DayTimeline({ days }) {
@@ -11,11 +14,13 @@ export default function DayTimeline({ days }) {
             </div>
           )}
           {day.rows.map((row) => (
-            <div className="day-row" key={row.time + row.title}>
-              <div className="time">{row.time}</div>
+            <div className={`day-row${row.photo ? " day-row--photo" : ""}`} key={row.time + row.title}>
+              {row.photo && <EditorialPhoto photo={PHOTOS[row.photo]} />}
+              <div className="time">{row.time}{row.duration && <small>{row.duration}</small>}</div>
               <div>
                 <h3>{row.title}</h3>
                 <p>{row.description}</p>
+                {row.to && <Link className="editorial-link" to={row.to}>Explore this stop ⟶</Link>}
               </div>
             </div>
           ))}

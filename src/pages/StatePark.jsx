@@ -1,3 +1,4 @@
+import EditorialPhoto from "../components/EditorialPhoto";
 import PageHero from "../components/PageHero";
 import TicketStrip from "../components/TicketStrip";
 import SectionHead from "../components/SectionHead";
@@ -33,6 +34,8 @@ export default function StatePark() {
 
       <TicketStrip items={STATS} />
 
+      <div className="wrap park-status-note"><a href={SOURCES.statePark} target="_blank" rel="noreferrer">Check current park status, hours & advisories ↗</a></div>
+
       <section className="trails">
         <div className="wrap">
           <SectionHead kicker="On the trail" kickerModifier="kicker--sage" title="Eight official trails, four good starting points">
@@ -65,6 +68,7 @@ export default function StatePark() {
         <div className="wrap" style={{ paddingBottom: 0 }}>
           <SectionHead kicker="Water & a place to stay" kickerModifier="kicker--sage" title="Two lakes, a creek, and a campground worth booking ahead" />
         </div>
+        <div className="wrap park-water-photo"><EditorialPhoto photo={PHOTOS.creek} /></div>
         <div className="split-grid">
           <div className="split-card">
             <span className="tag">Fishing</span>
@@ -102,6 +106,7 @@ export default function StatePark() {
               White-tailed deer, wild turkey, and bluebirds year-round — plus whatever's passing through overhead.
             </span>
           </SectionHead>
+          <div className="wrap park-season-photo"><EditorialPhoto photo={PHOTOS.butterfly} /></div>
           <div className="season-grid">
             {SEASONS.map((s) => (
               <div className="season-card" key={s.name}>
@@ -145,8 +150,7 @@ export default function StatePark() {
         <div className="wrap">
           <h2>Ready for the Trailhead?</h2>
           <p>
-            Grab a trail map, check campsite availability, and pack the fishing license — the park's open every day,
-            year-round.
+            Grab a trail map, check campsite availability, and leave a little room to wander. Check the park’s official page for hours and closures before setting out.
           </p>
           <div className="cta-actions">
             <a href={SOURCES.stateParkTrailMap} target="_blank" rel="noreferrer" className="btn btn-cta-solid">Official Park Map</a>

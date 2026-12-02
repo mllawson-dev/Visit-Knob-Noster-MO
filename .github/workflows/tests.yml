@@ -13,12 +13,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run lint
       - name: Unit and data tests
         run: npm test
+      - name: Weather service tests
+        run: npm run test:weather
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Browser and accessibility tests

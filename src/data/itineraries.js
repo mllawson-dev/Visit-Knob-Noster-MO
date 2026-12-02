@@ -1,39 +1,17 @@
+export const FEATURED_STOPS = [
+  { time: "Morning", title: "Morning at the park", duration: "Allow 1–2 hours", photo: "creek", to: "/state-park", description: "Begin with a woodland walk at Knob Noster State Park. Choose a trail that suits your pace, using the official map for current routes and conditions." },
+  { time: "Afternoon", title: "Afternoon around town", duration: "Allow 2–3 hours", photo: "jacksLegacy", to: "/downtown", description: "Head to State Street for a browse and something to eat. Coffee Sknobs, local shops, and Jack’s Legacy are places to consider; check opening hours before setting out." },
+  { time: "Before heading home", title: "A little more quiet", duration: "Allow 30–60 minutes", photo: "lakeshore", to: "/state-park", description: "Return to the park for a quiet moment beside the water. Plan this last stop around daylight, posted park hours, and any closures." },
+];
+
 export const ITINERARIES = [
   {
     id: "panel-day",
     duration: "One Day",
     name: "The Perfect Day",
-    tabSub: "Trails, a flyover, and a pint downtown — the classic first visit.",
-    tags: ["Full Day", "First-Timer", "Free–$$"],
-    days: [
-      {
-        rows: [
-          {
-            time: "Morning",
-            title: "Start downtown, then hit the trailhead",
-            description:
-              "Check the Chamber directory for a current coffee or breakfast stop, then head southwest to Knob Noster State Park for the Discovery or North Loop Trail.",
-          },
-          {
-            time: "Midday",
-            title: "Lunch and local aviation context",
-            description:
-              "Grab lunch downtown, then look for aircraft only from lawful public areas. Flight operations are not published or guaranteed; never stop on shoulders or approach the base perimeter.",
-          },
-          {
-            time: "Afternoon",
-            title: "Antiques and a walk through town",
-            description:
-              "Work through the antique shops, then wander the town park if there's a market or festival running that weekend.",
-          },
-          {
-            time: "Evening",
-            title: "Dinner and a pint at Lost Art Taproom",
-            description: "Wind down where the locals do — a house-brewed beer in a converted downtown bank building.",
-          },
-        ],
-      },
-    ],
+    tabSub: "Woodland, local discoveries, and a little time by the water.",
+    tags: ["Full Day", "First-Timer", "Park + Town"],
+    days: [{ rows: FEATURED_STOPS }],
   },
   {
     id: "panel-weekend",
@@ -57,8 +35,8 @@ export const ITINERARIES = [
           },
           {
             time: "Evening",
-            title: "Dinner downtown, then back to camp",
-            description: "Head into town for dinner and a pint at Lost Art Taproom before returning to the campground for the night.",
+            title: "A downtown stop, then back to camp",
+            description: "Choose an open food or drink stop around State Street, then return to the campground for the night.",
           },
         ],
       },
@@ -89,7 +67,7 @@ export const ITINERARIES = [
     duration: "Half Day",
     name: "Aviation & Town Route",
     tabSub: "A respectful, public-access route for aviation-curious visitors.",
-    tags: ["Half Day", "Aviation", "Weekday Best"],
+    tags: ["Half Day", "Aviation", "Check Access"],
     days: [
       {
         rows: [
@@ -110,8 +88,8 @@ export const ITINERARIES = [
           },
           {
             time: "Late PM",
-            title: "Debrief at Lost Art Taproom",
-            description: "Compare notes with fellow spotters over a beer — a converted downtown bank is as good a place as any to end an aviation-focused day.",
+            title: "An optional taproom stop",
+            description: "If opening hours line up, stop at Lost Art Taproom on State Street before heading home.",
           },
         ],
       },

@@ -89,7 +89,7 @@ export default function PlanYourVisit() {
               </text>
 
               <circle cx="240" cy="220" r="10" fill="#C6572E" />
-              <text x="196" y="205" fontFamily="Big Shoulders Display" fontWeight="800" fontSize="16" fill="#C6572E" letterSpacing="0.02em">
+              <text x="196" y="205" fontFamily="Source Serif 4" fontWeight="800" fontSize="16" fill="#C6572E" letterSpacing="0.02em">
                 KNOB NOSTER
               </text>
 
@@ -98,7 +98,7 @@ export default function PlanYourVisit() {
               <path d="M150 230 L240 220" stroke="#C6572E" strokeWidth="1.4" fill="none" strokeDasharray="5 5" opacity="0.7" />
               <path d="M330 235 L240 220" stroke="#C6572E" strokeWidth="1.4" fill="none" strokeDasharray="5 5" opacity="0.7" />
 
-              <text x="20" y="340" fontFamily="Special Elite" fontSize="10.5" fill="#8A8069" letterSpacing="0.06em">
+              <text x="20" y="340" fontFamily="Libre Franklin" fontSize="10.5" fill="#8A8069" letterSpacing="0.06em">
                 NOT TO SCALE — FOR ORIENTATION ONLY
               </text>
             </svg>

@@ -4,3 +4,11 @@ dist/
 *.local
 test-results/
 playwright-report/
+
+.vercel/
+outputs/
+.summonaikit/
+.env
+.env.*
+!.env.example
+*.log

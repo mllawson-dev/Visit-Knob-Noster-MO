@@ -1,22 +1,23 @@
 import { test, expect } from "./fixtures.js";
 
 test.describe("weather", () => {
-  test("shows live conditions and four days from Open-Meteo", async ({ page, weather }) => {
+  test("shows observed temperature and four days from NWS", async ({ page, weather }) => {
     await page.goto("/plan-your-visit");
     const card = page.locator(".weather-card");
     await expect(card).toContainText("58°F");
-    await expect(card).toContainText("Clear sky");
+    await expect(card).toContainText("Clear");
     await expect(card.locator(".weather-day")).toHaveCount(4);
-    const url = weather.requests[0];
-    expect(url.searchParams.get("temperature_unit")).toBe("fahrenheit");
-    expect(url.searchParams.get("timezone")).toBe("America/Chicago");
-    expect(url.searchParams.get("forecast_days")).toBe("4");
+    await expect.poll(() => weather.requests.length).toBe(3);
+    expect(weather.requests.map(url => url.pathname).sort()).toEqual([
+      "/gridpoints/EAX/78,35/forecast", "/points/38.7519,-93.5994", "/stations/KSZL/observations/latest",
+    ]);
+    await expect(card).toContainText("Whiteman AFB station");
   });
 
   test("tells the visitor what to do when the service is down", async ({ page, weather }) => {
     weather.respond(503, { error: true, reason: "Service unavailable" });
     await page.goto("/plan-your-visit");
-    await expect(page.getByRole("status")).toContainText("check a forecast site before you head out");
+    await expect(page.getByRole("status")).toContainText("Weather is temporarily unavailable");
     await expect(page.locator(".weather-card")).not.toContainText("°F");
   });
 });
@@ -51,11 +52,13 @@ test.describe("official links and credits", () => {
 
   test("every photo on the homepage is credited with a link to its source", async ({ page }) => {
     await page.goto("/");
-    const credits = page.locator("a.photo-credit");
-    await expect(credits).toHaveCount(3);
-    for (const credit of await credits.all()) {
-      await expect(credit).toContainText(/Public domain/);
-      await expect(credit).toHaveAttribute("href", /^https:\/\/(commons\.wikimedia\.org|www\.dvidshub\.net)\//);
+    const photos = page.locator("figure.destination-photo");
+    await expect(photos).toHaveCount(7);
+    for (const photo of await photos.all()) {
+      const credit=photo.locator("figcaption a");
+      await expect(credit).toHaveCount(1);
+      await expect(credit).toHaveAttribute("href", /^https:\/\//);
+      await expect(credit).toContainText(/Photo:|Source:/);
     }
   });
 });

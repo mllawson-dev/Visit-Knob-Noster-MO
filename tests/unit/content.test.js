@@ -28,13 +28,13 @@ describe("official sources", () => {
     expect(url.searchParams.has("origin")).toBe(false); // Google Maps fills in the visitor's own starting point
   });
 
-  test("pages and components link out only through the sources file", () => {
+  test("pages and components keep visitor links in data modules, with the canonical origin as an exception", () => {
     const offenders = [];
     for (const dir of ["src/pages", "src/components"]) {
       for (const file of readdirSync(dir).filter((f) => f.endsWith(".jsx"))) {
         const code = readFileSync(join(dir, file), "utf8");
         for (const [url] of code.matchAll(/https?:\/\/[^\s"'`)]+/g)) {
-          if (!url.startsWith("https://api.open-meteo.com/")) offenders.push(`${file}: ${url}`);
+          if (!url.startsWith("https://visit-knob-noster-mo.vercel.app")) offenders.push(`${file}: ${url}`);
         }
       }
     }
@@ -43,11 +43,18 @@ describe("official sources", () => {
 });
 
 describe("photography", () => {
-  test.each(Object.entries(PHOTOS))("%s ships with its file, alt text and a public-domain credit", (_key, photo) => {
+  test.each(Object.entries(PHOTOS))("%s ships with its file, alt text and a traceable, honestly labeled source", (_key, photo) => {
     expect(existsSync(join("public", photo.url))).toBe(true);
     expect(photo.alt.length).toBeGreaterThan(20);
-    expect(photo.credit).toMatch(/Public domain$/);
-    expect(new URL(photo.creditUrl).hostname).toMatch(/^(commons\.wikimedia\.org|www\.dvidshub\.net)$/);
+    expect(photo.credit.length).toBeGreaterThan(5);
+    expect(new URL(photo.creditUrl).protocol).toBe("https:");
+    if (photo.credit.endsWith("Public domain")) {
+      expect(new URL(photo.creditUrl).hostname).toMatch(/^(commons\.wikimedia\.org|www\.dvidshub\.net)$/);
+    } else {
+      expect(photo.rights).toBe("permission-unconfirmed");
+    }
+    expect(photo.width).toBeGreaterThan(0);
+    expect(photo.height).toBeGreaterThan(0);
   });
 });
 

@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-User-agent: Bytespider
-Disallow: /
+Sitemap: https://visit-knob-noster-mo.vercel.app/sitemap.xml

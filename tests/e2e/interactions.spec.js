@@ -54,7 +54,7 @@ for (const [path, filter, expected] of [
     const button = page.getByRole("button", { name: filter, exact: true });
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByRole("button", { name: "All", exact: true })).toHaveAttribute("aria-pressed", "false");
-    await expect(page.locator(`main article`)).toHaveCount(expected);
+    await expect(page.getByRole("button", { name: path === "/downtown" ? "All stops" : "All", exact: true })).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator(path === "/downtown" ? ".town-business" : ".listing .item-card")).toHaveCount(expected);
   });
 }

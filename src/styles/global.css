@@ -105,11 +105,11 @@ button:focus-visible {
   min-height: 48px;
 }
 .btn-solid {
-  background: var(--rust-ink);
+  background: var(--rust);
   color: var(--cream);
 }
 .btn-solid:hover {
-  background: #86391d;
+  background: #a6472a;
 }
 .btn-outline-ink {
   background: transparent;
@@ -185,10 +185,10 @@ section {
 }
 h2.section-title {
   font-family: var(--font-poster);
-  font-weight: 800;
-  text-transform: uppercase;
+  font-weight: 600;
+  text-transform: none;
   font-size: clamp(30px, 4.2vw, 48px);
-  line-height: 0.98;
+  line-height: 1.15;
   margin: 0 0 16px;
 }
 .section-head p {
@@ -196,10 +196,6 @@ h2.section-title {
   line-height: 1.65;
   color: #4c4038;
   margin: 0;
-}
-/* Gold kickers sit on dark sections; without this, .section-head p turns them dark brown. */
-.section-head .kicker--gold {
-  color: var(--gold);
 }
 
 /* ---------- ticket strip (boarding-pass stat bar) ---------- */
@@ -238,9 +234,9 @@ h2.section-title {
 }
 .ticket-cell .tv {
   font-family: var(--font-poster);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 27px;
-  text-transform: uppercase;
+  text-transform: none;
 }
 @media (max-width: 560px) {
   .ticket-cell { padding: 18px; }
@@ -254,7 +250,7 @@ h2.section-title {
   z-index: 0;
   background-size: cover;
   background-position: center;
-  filter: grayscale(1) contrast(1.05) brightness(0.85);
+  filter: none;
 }
 .hero-photo-tint {
   position: absolute;
@@ -263,19 +259,19 @@ h2.section-title {
 }
 .hero-photo-tint--poster {
   background: linear-gradient(135deg, var(--plum) 0%, var(--rust) 100%);
-  mix-blend-mode: color;
+  opacity: 0;
 }
 .hero-photo-tint--forest {
   background: linear-gradient(150deg, var(--sage-deepest) 0%, var(--sage) 100%);
-  mix-blend-mode: color;
+  opacity: 0;
 }
 .hero-photo-tint--brick {
-  background: linear-gradient(135deg, var(--rust) 0%, var(--plum) 100%);
-  mix-blend-mode: color;
+  background: var(--forest);
+  opacity: 0;
 }
 .hero-photo-tint--midnight {
   background: linear-gradient(160deg, var(--plum) 0%, var(--midnight-2) 100%);
-  mix-blend-mode: color;
+  opacity: 0;
 }
 .hero-photo-scrim {
   position: absolute;
@@ -309,14 +305,14 @@ h2.section-title {
   z-index: 3;
 }
 .page-hero--poster {
-  background: linear-gradient(120deg, var(--plum) 0%, var(--rust) 100%);
+  background: var(--forest);
 }
 .page-hero--forest {
-  background: linear-gradient(150deg, var(--sage-deepest) 0%, var(--sage-deep) 55%, var(--sage) 100%);
+  background: var(--forest);
   padding-bottom: 56px;
 }
 .page-hero--brick {
-  background: linear-gradient(135deg, var(--rust) 0%, var(--plum) 100%);
+  background: var(--forest);
   padding-bottom: 0;
 }
 .page-hero .crumb {
@@ -339,10 +335,10 @@ h2.section-title {
 }
 .page-hero h1 {
   font-family: var(--font-poster);
-  font-weight: 900;
-  text-transform: uppercase;
+  font-weight: 600;
+  text-transform: none;
   font-size: clamp(40px, 7.6vw, 86px);
-  line-height: 0.9;
+  line-height: 1.15;
   margin: 0 0 18px;
 }
 .page-hero .lede {
@@ -377,15 +373,15 @@ h2.section-title {
   padding: 96px 0;
 }
 .cta--rust {
-  background: linear-gradient(120deg, var(--rust) 0%, var(--gold) 100%);
+  background: var(--cream-2);
 }
 .cta--sage {
-  background: linear-gradient(120deg, var(--sage) 0%, var(--gold) 100%);
+  background: var(--cream-2);
 }
 .cta h2 {
   font-family: var(--font-poster);
-  font-weight: 900;
-  text-transform: uppercase;
+  font-weight: 600;
+  text-transform: none;
   font-size: clamp(30px, 4.4vw, 52px);
   margin: 0 0 16px;
 }
@@ -403,3 +399,38 @@ h2.section-title {
   justify-content: center;
   flex-wrap: wrap;
 }
+
+/* Editorial field-guide details shared by all routes. */
+.btn { text-transform: none; letter-spacing: 0; font-size: 14px; border-radius: 2px; transition: background-color .2s, color .2s; }
+.section-head { max-width: 740px; }
+h2.section-title { line-height: 1.12; letter-spacing: -.035em; }
+.page-hero h1 { line-height: 1.08; letter-spacing: -.04em; max-width: 900px; }
+.page-hero .badge-stamp { display: none; }
+.page-hero { padding: 76px 0; }
+.stamp { border-radius: 0; border-width: 1px; }
+.stamp::before { display: none; }
+@media(max-width: 640px) { section { padding: 60px 0; } .page-hero { padding: 52px 0; } }
+
+h1:focus { outline: none; }
+.resource-card { border: 1px solid var(--line); box-shadow: none; background: var(--cream-2); }
+/* Shared editorial actions and interior-page refinements. */
+.editorial-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--rust-ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+.editorial-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+.ticket-strip .wrap { background-image: none; }
+.ticket-cell { border-right: 1px solid rgba(245,241,231,.2); }
+.ticket-cell:last-child { border-right: none; }
+.hero-photo-scrim { background: linear-gradient(90deg,rgba(17,39,27,.8),rgba(17,39,27,.3)); }
+.page-hero .photo-credit { font-size: 11px; line-height: 1.5; background: rgba(20,35,27,.88); padding: 6px 10px; }
+@media(max-width: 700px) {
+ .item-card p, .trail-card p, .split-card p, .split-card li, .season-card p, .history p, .stay-card p, .know-item p, .faq-card p, .day-row p { font-size: 16px; line-height: 1.75; }
+ .item-meta .m, .trail-meta .m { font-size: 13px; }
+ .ticket-cell .tk { font-size: 11px; }
+ .footer-bottom { font-size: 13px; line-height: 1.7; }
+ .footer-col a { display: inline-flex; min-height: 44px; align-items: center; }
+ .footer-col ul { gap: 0; }
+ .footer-bottom a { display: inline-flex; min-height: 44px; align-items: center; }
+ .btn { font-size: 15px; }
+}
+
+.section-head p.kicker { color: var(--rust-ink); }
+.section-head p.kicker--gold { color: var(--gold); }

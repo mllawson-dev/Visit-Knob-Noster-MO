@@ -1,46 +1,43 @@
 import { useEffect, useState } from "react";
 import WeatherIcon from "./WeatherIcon";
-import { describeWeatherCode, KNOB_NOSTER_COORDS } from "../data/weatherCodes";
+import { FORECAST_URL, loadWeather, localDate } from "../data/weather";
 import "./WeatherWidget.css";
 
-const DAY_LABELS = ["Today", "Tomorrow"];
-
-function dayLabel(dateStr, index) {
-  if (index < DAY_LABELS.length) return DAY_LABELS[index];
-  const date = new Date(dateStr + "T12:00:00");
-  return date.toLocaleDateString("en-US", { weekday: "short" });
+function dayLabel(date) {
+  const today = localDate(Date.now());
+  if (date === today) return "Today";
+  const tomorrow = new Date(`${today}T12:00:00-06:00`);
+  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+  if (date === localDate(tomorrow)) return "Tomorrow";
+  return new Date(`${date}T12:00:00`).toLocaleDateString("en-US", { weekday: "short" });
 }
+
+const temperature = (value) => Number.isFinite(value) ? `${Math.round(value)}°` : "—";
 
 export default function WeatherWidget() {
   const [state, setState] = useState({ status: "loading", data: null });
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    const { latitude, longitude } = KNOB_NOSTER_COORDS;
-    const url =
-      `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}` +
-      `&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min` +
-      `&temperature_unit=fahrenheit&timezone=America%2FChicago&forecast_days=4`;
-
     let cancelled = false;
-    fetch(url)
-      .then((res) => {
-        if (!res.ok) throw new Error("Weather request failed");
-        return res.json();
-      })
-      .then((data) => {
-        if (data?.error || typeof data?.current?.weather_code !== "number" || !Array.isArray(data?.daily?.time)) {
-          throw new Error("Unexpected weather payload");
-        }
+    const refresh = (force = false) => {
+      loadWeather({ force }).then((data) => {
         if (!cancelled) setState({ status: "ready", data });
-      })
-      .catch(() => {
+      }).catch(() => {
         if (!cancelled) setState({ status: "error", data: null });
       });
-
-    return () => {
-      cancelled = true;
     };
-  }, []);
+    refresh(attempt > 0);
+    const interval = setInterval(() => refresh(true), 10 * 60 * 1000);
+    return () => { cancelled = true; clearInterval(interval); };
+  }, [attempt]);
+
+  const current = state.data?.current;
+  const olderObservation = current && Date.now() - Date.parse(current.timestamp) > 2 * 60 * 60 * 1000;
+  const retry = () => {
+    setState({ status: "loading", data: null });
+    setAttempt((value) => value + 1);
+  };
 
   return (
     <div className="weather-card">
@@ -48,37 +45,36 @@ export default function WeatherWidget() {
         <h3>Current Conditions</h3>
         <span className="weather-updated">Knob Noster, MO</span>
       </div>
-
       {state.status === "loading" && <p className="weather-state" role="status" aria-live="polite">Loading current conditions…</p>}
-
       {state.status === "error" && (
-        <p className="weather-state" role="status">Couldn't load live weather right now — check a forecast site before you head out.</p>
+        <p className="weather-state" role="status">Weather is temporarily unavailable. <button className="weather-retry" onClick={retry}>Try again</button></p>
       )}
-
-      {state.status === "ready" && state.data && (
+      {state.status === "ready" && (
         <>
-          <div className="weather-now">
-            <WeatherIcon kind={describeWeatherCode(state.data.current.weather_code).kind} size={44} className="icon" />
-            <div>
-              <div className="temp">{Math.round(state.data.current.temperature_2m)}&deg;F</div>
-              <div className="cond">{describeWeatherCode(state.data.current.weather_code).label}</div>
-            </div>
-          </div>
-          <div className="weather-forecast">
-            {state.data.daily.time.slice(0, 4).map((date, i) => {
-              const info = describeWeatherCode(state.data.daily.weather_code[i]);
-              return (
-                <div className="weather-day" key={date}>
-                  <div className="wd-label">{dayLabel(date, i)}</div>
-                  <WeatherIcon kind={info.kind} size={22} className="icon" />
-                  <div className="wd-hi">{Math.round(state.data.daily.temperature_2m_max[i])}&deg;</div>
-                  <div className="wd-lo">{Math.round(state.data.daily.temperature_2m_min[i])}&deg;</div>
+          {current ? (
+            <>
+              <div className="weather-now">
+                <WeatherIcon kind={current.kind} size={44} className="icon" />
+                <div><div className="temp">{temperature(current.temperature)}F</div><div className="cond">{current.label}</div></div>
+              </div>
+              <p className="weather-observed">{olderObservation ? "Last available observation" : "Observed"} {new Date(current.timestamp).toLocaleString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" })} · Whiteman AFB station</p>
+            </>
+          ) : <p className="weather-state">Current temperature unavailable; forecast shown below.</p>}
+          {state.data.days.length > 0 ? (
+            <div className="weather-forecast">
+              {state.data.days.map((day) => (
+                <div className="weather-day" key={day.date} title={day.label}>
+                  <div className="wd-label">{dayLabel(day.date)}</div>
+                  <WeatherIcon kind={day.kind} size={22} className="icon" />
+                  <div className="wd-hi" aria-label={`High ${temperature(day.high)}`}>{temperature(day.high)}</div>
+                  <div className="wd-lo" aria-label={`Low ${temperature(day.low)}`}>{temperature(day.low)}</div>
                 </div>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          ) : <p className="weather-state">The multi-day forecast is temporarily unavailable.</p>}
         </>
       )}
+      <p className="weather-source"><a href={FORECAST_URL} target="_blank" rel="noreferrer">National Weather Service forecast ↗</a></p>
     </div>
   );
 }

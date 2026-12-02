@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
 import { SOURCES } from "../data/sources";
+import { Link } from "react-router-dom";
 import "./Footer.css";
 
 export default function Footer() {
@@ -11,11 +11,9 @@ export default function Footer() {
             <span className="sub">Visit</span>
             <span className="name">Knob Noster</span>
             <address>
-              Knob Noster Chamber of Commerce
+              An independent guide to
               <br />
-              PO Box 31
-              <br />
-              Knob Noster, MO 65336
+              Knob Noster, Missouri
             </address>
           </div>
           <div className="footer-col">

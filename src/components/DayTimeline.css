@@ -28,9 +28,9 @@
 }
 .day-row .time {
   font-family: var(--font-poster);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 19px;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--rust-ink);
 }
 .day-row h3 {
@@ -44,3 +44,9 @@
   color: #4c4038;
   line-height: 1.55;
 }
+.day-row--photo { grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1.1fr); align-items: center; gap: 28px; padding: 32px 0; }
+.day-row--photo .destination-photo { height: 240px; }
+.day-row .time small { display: block; font: 400 12px/1.7 var(--font-body); letter-spacing: 0; margin-top: 8px; color: var(--forest); }
+.day-row--photo h3 { font: 600 30px/1.15 var(--font-poster); letter-spacing: -.025em; }
+@media(max-width: 800px) { .day-row--photo { grid-template-columns: 1fr 1fr; } .day-row--photo .destination-photo { grid-column: 1 / -1; height: 280px; } }
+@media(max-width: 600px) { .day-row--photo { grid-template-columns: 1fr; gap: 18px; } .day-row p { font-size: 16px; line-height: 1.75; } }

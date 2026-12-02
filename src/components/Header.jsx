@@ -3,11 +3,9 @@ import { NavLink, Link, useLocation } from "react-router-dom";
 import "./Header.css";
 
 const NAV_LINKS = [
-  { to: "/things-to-do", label: "Things to Do" },
+  { to: "/things-to-do", label: "Explore" },
   { to: "/state-park", label: "State Park" },
-  { to: "/downtown", label: "Downtown" },
-  { to: "/plan-your-visit", label: "Plan a Trip" },
-  { to: "/itinerary", label: "Itinerary" },
+  { to: "/downtown", label: "Around Town" },
 ];
 
 export default function Header() {
@@ -17,17 +15,17 @@ export default function Header() {
   useEffect(() => setOpen(false), [location.pathname, location.hash]);
 
   return (
-    <header className="site-header">
+    <header className="site-header" onKeyDown={(event) => {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        event.currentTarget.querySelector(".menu-toggle")?.focus();
+      }
+    }}>
       <div className="wrap">
         <Link to="/" className="brand">
-          <svg className="brand-badge" viewBox="0 0 46 46" fill="none" aria-hidden="true">
-            <circle cx="23" cy="23" r="21" stroke="currentColor" strokeWidth="1.6" />
-            <circle cx="23" cy="23" r="16" stroke="currentColor" strokeWidth="1" strokeDasharray="2 3" />
-            <path d="M12 27 L20 15 L28 27 M17 27 L26 27" stroke="currentColor" strokeWidth="1.4" fill="none" />
-          </svg>
           <span>
-            <span className="sub">Visit</span>
-            <span className="name">Knob Noster</span>
+            <span className="name">Visit Knob Noster</span>
+            <span className="sub">Missouri</span>
           </span>
         </Link>
         <button
@@ -41,6 +39,7 @@ export default function Header() {
           <span>{open ? "Close" : "Menu"}</span>
         </button>
         <nav id="primary-navigation" className={`primary-nav${open ? " is-open" : ""}`} aria-label="Primary">
+          <Link to="/itinerary" className="mobile-plan">Plan Your Day →</Link>
           {NAV_LINKS.map((link) => (
             <NavLink
               key={link.to}
@@ -51,8 +50,8 @@ export default function Header() {
             </NavLink>
           ))}
         </nav>
-        <Link to="/plan-your-visit" className="btn btn-solid header-cta">
-          Plan Your Visit
+        <Link to="/itinerary" className="btn btn-solid header-cta">
+          Plan Your Day
         </Link>
       </div>
     </header>

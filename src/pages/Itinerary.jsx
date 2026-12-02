@@ -1,18 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import PageHero from "../components/PageHero";
-import TicketStrip from "../components/TicketStrip";
+import EditorialPhoto from "../components/EditorialPhoto";
+import { PHOTOS } from "../data/photos";
+import LocalOrientation from "../components/LocalOrientation";
 import SectionHead from "../components/SectionHead";
 import DayTimeline from "../components/DayTimeline";
 import { ITINERARIES } from "../data/itineraries";
 import "./Itinerary.css";
-
-const STATS = [
-  { label: "Routes", value: "3 Itineraries" },
-  { label: "Duration", value: "Half Day–2 Days" },
-  { label: "Cost", value: "Mostly Free" },
-  { label: "Best Season", value: "Year-Round" },
-];
 
 export default function Itinerary() {
   const [activeId, setActiveId] = useState(ITINERARIES[0].id);
@@ -20,17 +14,13 @@ export default function Itinerary() {
 
   return (
     <>
-      <PageHero
-        variant="poster"
-        crumb="Itineraries"
-        title={<>Suggested<br />Itineraries</>}
-        stampLines={["3", "Routes", "•"]}
-      >
-        Three ways to spend your time here, from a quick day trip to a full weekend — pick the one that matches your
-        trip, or mix and match.
-      </PageHero>
-
-      <TicketStrip items={STATS} />
+      <section className="itinerary-opening">
+        <div className="wrap">
+          <p className="kicker">The field guide / Suggested itineraries</p>
+          <div className="itinerary-opening-copy"><h1 tabIndex="-1">Your day.<br />Your kind of pace.</h1><p>A woodland morning, a local discovery, or a weekend under the trees. Choose a route and leave a little room to make it yours.</p></div>
+          <EditorialPhoto photo={PHOTOS.lodge} eager />
+        </div>
+      </section>
 
       <section className="itin-tabs">
         <div className="wrap">
@@ -74,10 +64,13 @@ export default function Itinerary() {
                 ))}
               </div>
             </div>
+            {active.id === "panel-day" && <p className="itinerary-note">Start in the woods, spend the afternoon around town, then return to the water. Take these stop durations as a starting point, and plan around business hours, daylight, and park status.</p>}
             <DayTimeline days={active.days} />
           </div>
         </div>
       </section>
+
+      <LocalOrientation />
 
       <section className="cta cta--rust">
         <div className="wrap">

@@ -29,7 +29,7 @@
   background: #e4d9b5;
 }
 .tab-btn[aria-selected="true"] {
-  background: var(--rust-ink);
+  background: var(--rust);
   color: var(--cream);
 }
 .tab-btn .tb-dur {
@@ -41,19 +41,15 @@
 }
 .tab-btn .tb-name {
   font-family: var(--font-poster);
-  font-weight: 800;
-  text-transform: uppercase;
+  font-weight: 600;
+  text-transform: none;
   font-size: 22px;
-  line-height: 1.02;
+  line-height: 1.15;
 }
 .tab-btn .tb-sub {
   font-size: 13px;
   line-height: 1.5;
   opacity: 0.85;
-}
-.tab-btn[aria-selected="true"] .tb-dur,
-.tab-btn[aria-selected="true"] .tb-sub {
-  opacity: 1;
 }
 
 .itin-panel {
@@ -69,8 +65,8 @@
 }
 .itin-head h3 {
   font-family: var(--font-poster);
-  font-weight: 800;
-  text-transform: uppercase;
+  font-weight: 600;
+  text-transform: none;
   font-size: clamp(26px, 3.4vw, 36px);
   margin: 0;
 }
@@ -89,3 +85,18 @@
   background: rgba(198, 87, 46, 0.12);
   color: var(--rust-ink);
 }
+.itin-tabs { padding-top: 56px; }
+.itinerary-note { font-size: 16px; line-height: 1.75; max-width: 74ch; margin: 22px 0 28px; }
+.tab-row { gap: 16px; background: none; border: none; }
+.tab-btn { border: 1px solid var(--line); }
+.tab-btn .tb-sub { font-size: 14px; line-height: 1.65; }
+@media(max-width: 600px) { .tab-btn .tb-sub { font-size: 16px; } }
+.itinerary-opening { padding: 48px 0 0; }
+.itinerary-opening-copy { display: flex; align-items: end; justify-content: space-between; gap: 48px; padding: 12px 0 36px; }
+.itinerary-opening h1 { font: 600 clamp(46px,5.5vw,76px)/1.05 var(--font-poster); letter-spacing: -.045em; margin: 0; }
+.itinerary-opening-copy > p { font-size: 16px; line-height: 1.8; max-width: 38ch; margin: 0 0 4px; }
+.itinerary-opening .destination-photo { height: 310px; }
+.itinerary-opening .destination-photo img { object-position: center 60%; }
+@media(max-width: 700px) { .itinerary-opening-copy { display: block; } .itinerary-opening-copy > p { margin-top: 24px; } .itinerary-opening .destination-photo { height: 240px; } }
+
+.tab-btn[aria-selected="true"] .tb-dur, .tab-btn[aria-selected="true"] .tb-sub { opacity: 1; }

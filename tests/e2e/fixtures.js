@@ -12,31 +12,32 @@ export const ROUTES = {
   "/contact": "Visitor Contacts | Visit Knob Noster",
 };
 
-export const FORECAST = {
-  current: { temperature_2m: 57.6, weather_code: 0 },
-  daily: {
-    time: ["2026-10-28", "2026-10-29", "2026-10-30", "2026-10-31"],
-    weather_code: [0, 3, 61, 95],
-    temperature_2m_max: [72.4, 65.1, 60, 55.5],
-    temperature_2m_min: [48.6, 44.2, 41, 38.9],
-  },
+const dateAt = (offset) => {
+  const day = new Date();
+  day.setUTCDate(day.getUTCDate() + offset);
+  return day.toISOString().slice(0, 10);
 };
+const FORECAST = { properties: { periods: Array.from({length: 4}, (_, i) => [
+  {startTime: `${dateAt(i)}T06:00:00-06:00`, endTime: `${dateAt(i)}T18:00:00-06:00`, isDaytime: true, temperature: 72 - i, temperatureUnit: "F", shortForecast: "Sunny"},
+  {startTime: `${dateAt(i)}T18:00:00-06:00`, endTime: `${dateAt(i+1)}T06:00:00-06:00`, isDaytime: false, temperature: 49 - i, temperatureUnit: "F", shortForecast: "Clear"},
+]).flat() } };
+const OBSERVATION = { properties: { temperature: { value: 14.2, unitCode: "wmoUnit:degC" }, timestamp: new Date().toISOString(), textDescription: "Clear" } };
 
-// Every test runs against a canned Open-Meteo response so results never depend on today's weather
-// or on the API being up. Tests that need a different answer call weather.respond() before navigating.
+// Stub NWS discovery, station observations and forecasts independently of the network.
 export const test = base.extend({
   weather: [async ({ context }, use) => {
-    const state = { status: 200, body: FORECAST, requests: [] };
-    await context.route("https://api.open-meteo.com/**", (route) => {
-      state.requests.push(new URL(route.request().url()));
-      return route.fulfill({ status: state.status, contentType: "application/json", body: JSON.stringify(state.body) });
+    const state = { status: 200, override: null, requests: [] };
+    await context.route("https://api.weather.gov/**", (route) => {
+      const url = new URL(route.request().url());
+      state.requests.push(url);
+      const body = state.override || (url.pathname.startsWith("/points/")
+        ? {properties: {forecast: "https://api.weather.gov/gridpoints/EAX/78,35/forecast"}}
+        : url.pathname.includes("/observations/") ? OBSERVATION : FORECAST);
+      return route.fulfill({ status: state.status, contentType: "application/geo+json", body: JSON.stringify(body) });
     });
     await use({
       requests: state.requests,
-      respond(status, body) {
-        state.status = status;
-        state.body = body;
-      },
+      respond(status, body) { state.status = status; state.override = body; },
     });
   }, { auto: true }],
 });

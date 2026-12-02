@@ -25,6 +25,11 @@ export default function Layout({ children }) {
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
     document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
 
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const canonicalUrl = new URL(location.pathname, "https://visit-knob-noster-mo.vercel.app").href;
+    canonical?.setAttribute("href", canonicalUrl);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonicalUrl);
+
     const anchor = location.hash ? document.getElementById(location.hash.slice(1)) : null;
     if (anchor) {
       requestAnimationFrame(() => anchor.scrollIntoView());

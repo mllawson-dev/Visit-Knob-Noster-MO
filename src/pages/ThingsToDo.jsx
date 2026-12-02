@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import EditorialPhoto from "../components/EditorialPhoto";
+import { PHOTOS } from "../data/photos";
+import { SOURCES } from "../data/sources";
 import PageHero from "../components/PageHero";
 import SectionHead from "../components/SectionHead";
 import { CATEGORIES, THINGS_TO_DO } from "../data/thingsToDo";
@@ -18,11 +21,14 @@ export default function ThingsToDo() {
 
   return (
     <>
-      <PageHero variant="poster" crumb="Things to Do" title={<>Things<br />to Do</>} stampLines={["10", "Things", "•"]}>
-        From trailheads to a taproom in an old bank, here's the full list of what fills a weekend in Knob Noster —
-        sorted so you can find your kind of day.
+      <PageHero variant="poster" crumb="Things to Do" title={<>Find your kind<br />of day.</>} photo={PHOTOS.b2Sunset.url} photoAlt={PHOTOS.b2Sunset.alt} photoCredit={PHOTOS.b2Sunset.credit} photoCreditUrl={PHOTOS.b2Sunset.creditUrl}>
+        Take a woodland walk, follow your curiosity downtown, or discover the town’s aviation connection. There’s room to make the day your own.
       </PageHero>
 
+      <section className="explore-features"><div className="wrap">
+        <article><EditorialPhoto photo={PHOTOS.creek} /><div><p className="kicker">Outdoors / State park</p><h2>Take the slower path.</h2><Link className="editorial-link" to="/state-park">Explore the park ⟶</Link></div></article>
+        <article><EditorialPhoto photo={PHOTOS.jacksLegacy} /><div><p className="kicker">Around town / State Street</p><h2>A stop worth making.</h2><Link className="editorial-link" to="/downtown">Discover local stops ⟶</Link></div></article>
+      </div></section>
       <nav className="filters" aria-label="Filter by category">
         <div className="wrap">
           {CATEGORIES.map((c) => (
@@ -41,7 +47,7 @@ export default function ThingsToDo() {
       <section className="listing">
         <div className="wrap">
           <SectionHead kicker="Build your day" title="Choose your kind of visit">
-            Every listing is anchored to a verified destination or official planning source. Confirm hours and conditions before you go.
+            Start with whatever catches your eye. Follow the links for places to explore and the details to plan around.
           </SectionHead>
           <div className="listing-grid">
             {items.map((item) => (
@@ -61,6 +67,7 @@ export default function ThingsToDo() {
                     </span>
                   ))}
                 </div>
+                {item.to ? <Link className="editorial-link" to={item.to}>Explore this idea ⟶</Link> : <a className="editorial-link" href={SOURCES[item.source]} target="_blank" rel="noreferrer">View details ↗</a>}
               </article>
             ))}
           </div>

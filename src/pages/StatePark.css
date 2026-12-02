@@ -43,11 +43,11 @@
 }
 .trail-card h3 {
   font-family: var(--font-poster);
-  font-weight: 800;
-  text-transform: uppercase;
+  font-weight: 600;
+  text-transform: none;
   font-size: 24px;
   margin: 0;
-  line-height: 1.02;
+  line-height: 1.15;
 }
 .trail-card p {
   font-size: 14.5px;
@@ -104,8 +104,8 @@
 }
 .split-card h3 {
   font-family: var(--font-poster);
-  font-weight: 800;
-  text-transform: uppercase;
+  font-weight: 600;
+  text-transform: none;
   font-size: 28px;
   margin: 0 0 14px;
 }
@@ -154,7 +154,7 @@
 .season-card h3 {
   font-family: var(--font-poster);
   font-weight: 700;
-  text-transform: uppercase;
+  text-transform: none;
   font-size: 20px;
   margin: 0 0 10px;
 }
@@ -184,3 +184,19 @@
   color: #4c4038;
   margin: 0 0 16px;
 }
+.park-status-note { padding-top: 28px; font-size: 14px; line-height: 1.7; }
+.park-status-note a { display: inline-flex; min-height: 44px; align-items: center; text-underline-offset: 4px; }
+.trail-grid { display: block; background: none; width: min(100% - 64px, 1136px); margin: 32px auto 0; }
+.trail-card { display: grid; grid-template-columns: 1fr 1.2fr 160px; align-items: start; gap: 30px; border-top: 1px solid var(--line); padding: 28px 0; }
+.trail-meta { margin: 0; padding: 0; border: 0; display: grid; gap: 8px; }
+.park-water-photo .destination-photo { height: 340px; margin: 24px 0 36px; }
+.park-water-photo img { object-position: center 65%; }
+.split-grid { background: none; width: min(100% - 64px, 1136px); margin: auto; gap: 48px; }
+.split-card { background: none; padding: 0; }
+.park-season-photo { padding: 0; }
+.park-season-photo .destination-photo { height: 320px; margin-bottom: 36px; }
+.park-season-photo img { object-position: center 40%; }
+.season-grid { background: none; gap: 24px; }
+.season-card { padding: 20px 0; border-top: 1px solid rgba(245,241,231,.3); }
+@media(max-width: 900px) { .trail-card { grid-template-columns: 1fr 1.3fr; } .trail-meta { grid-column: 2; display: flex; flex-wrap: wrap; } }
+@media(max-width: 600px) { .trail-grid, .split-grid { width: calc(100% - 40px); } .trail-card { grid-template-columns: 1fr; gap: 16px; } .trail-meta { grid-column: auto; } .season-grid { grid-template-columns: 1fr; } }
