@@ -166,20 +166,28 @@
   margin: 0;
 }
 .route-50-diagram { margin: 0; padding: clamp(12px, 2vw, 28px); color: var(--forest); }
-.route-50-diagram svg { display: block; width: 100%; overflow: visible; }
-.route50-main { stroke: var(--forest); stroke-width: 3; fill: none; }
-.route50-branch { stroke: var(--forest); stroke-width: 2; stroke-dasharray: 5 6; fill: none; }
-.route50-stops { fill: var(--cream); stroke: var(--forest); stroke-width: 2; }
+.route-50-diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+.route50-main { stroke: var(--forest); stroke-width: 5; fill: none; stroke-linecap: round; }
+.route50-arrow { stroke: var(--forest); stroke-width: 3; fill: none; }
+.route50-alt { stroke: var(--sage); stroke-width: 3; fill: none; }
+.route50-branch { stroke: var(--rust); stroke-width: 2; stroke-dasharray: 6 6; fill: none; }
+.route50-stops { fill: var(--cream); stroke: var(--forest); stroke-width: 3; }
 .route50-town { fill: var(--rust); }
-.route50-labels { font: 600 18px var(--font-body); fill: var(--forest); }
-.route50-highlight { font: 600 28px var(--font-poster); fill: var(--rust-ink); }
-.route50-small { font: 500 11px var(--font-body); fill: var(--forest); letter-spacing: .04em; }
-.route-50-diagram rect { fill: var(--cream); stroke: var(--forest); }
-.route50-shield { font: 600 18px var(--font-body); fill: var(--forest); }
+.route50-town-ring { fill: none; stroke: var(--rust); stroke-width: 1.5; opacity: .45; }
+.route50-labels { font: 600 17px var(--font-body); fill: var(--forest); }
+.route50-highlight { font: 600 26px var(--font-poster); fill: var(--rust-ink); letter-spacing: -.02em; }
+.route50-small { font: 600 10.5px var(--font-body); fill: var(--sage-deep); letter-spacing: .08em; }
+.route50-here { font: 600 10.5px var(--font-body); fill: var(--rust-ink); letter-spacing: .1em; }
+.route50-shield-box { fill: var(--cream); stroke: var(--forest); stroke-width: 1.5; }
+.route50-shield-box--alt { stroke: var(--sage); stroke-width: 1; }
+.route50-shield { font: 600 16px var(--font-body); fill: var(--forest); }
+.route50-shield--alt { font-size: 12px; fill: var(--sage-deep); }
 .route-50-diagram figcaption { border-top: 1px solid var(--line); padding-top: 16px; font-size: 12px; line-height: 1.7; }
 @media(max-width: 600px) {
- .route50-labels { font-size: 24px; }
  .route50-small { display: none; }
- .route50-shield { font-size: 22px; }
- .route50-highlight { font-size: 32px; }
+ .route50-labels { font-size: 21px; }
+ .route50-highlight { font-size: 30px; }
+ .route50-here { font-size: 13px; }
+ .route50-shield { font-size: 19px; }
+ .route50-shield--alt { font-size: 15px; }
 }
