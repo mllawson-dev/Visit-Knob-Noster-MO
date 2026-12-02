@@ -14,7 +14,7 @@ This is an independent portfolio concept, not an official tourism authority webs
 
 Local photography:
 
-- Original four Knob Noster State Park images: Missouri State Parks, public domain, archived through Wikimedia Commons. Additional official-gallery images are tracked separately below; their reuse permission is unconfirmed.
+- Original four Knob Noster State Park images: Missouri State Parks, public domain, archived through Wikimedia Commons. Additional official-gallery images are tracked separately below; the site owner confirmed reuse permission on December 1, 2026.
 - B-2 Spirit image: U.S. Air Force photo by Airman 1st Class Hailey Farrell, public domain, via DVIDS.
 
 ## Before a public launch
@@ -30,10 +30,10 @@ Park captions use the destination name **Knob Noster State Park**. The underlyin
 
 Local preview shop photographs:
 
-- `public/images/jacks-legacy-storefront.jpg`: Jack’s Legacy storefront, sourced from https://menutuff.com/pizza-restaurants/jacks-legacy-7431 (original photographer and reuse license not specified).
-- `public/images/coffee-sknobs.jpg`: Coffee Sknobs anniversary photo, sourced from the Chamber feature https://www.knchamber.org/post/coffee-sknobs-7-years-of-serving-coffee-community-and-connection (reuse license not specified).
+- `public/images/jacks-legacy-storefront.jpg`: Jack’s Legacy storefront, sourced from https://menutuff.com/pizza-restaurants/jacks-legacy-7431 (reuse permission confirmed by the site owner on December 1, 2026; original photographer and license terms not supplied).
+- `public/images/coffee-sknobs.jpg`: Coffee Sknobs anniversary photo, sourced from the Chamber feature https://www.knchamber.org/post/coffee-sknobs-7-years-of-serving-coffee-community-and-connection (reuse permission confirmed by the site owner on December 1, 2026; license terms not supplied).
 
-Shop images are local design-preview references with linked source captions. Obtain reuse permission or replace with owner-supplied licensed images before publishing. No permission has been obtained or inferred from attribution.
+The site owner confirmed reuse permission for the shop and additional park-gallery photographs on December 1, 2026. Image records use `rights: "owner-confirmed"` and retain their source captions. This records the owner’s confirmation; no license text or photographer agreement was supplied.
 
 Live weather remains on Plan Your Visit and is also displayed on the redesigned homepage using the National Weather Service widget.
 
@@ -48,8 +48,8 @@ Validation: `node --test tests/weather.test.js`, `npm run lint`, `npm run build`
 - Downtown now features photography, a filtered address book with outbound business links, Google Maps directions, and tap-to-call numbers. Contacts were rechecked against https://www.knchamber.org/member-directory on November 30, 2026. Older Meyer's Market and In The Attic entries were replaced with current directory entries for Drew’s Bike Shop and Sparrow’s Nest; no closure is inferred from their absence. Always Vintage's address was updated to 103 S State Street.
 - `FEATURED_STOPS` in `src/data/itineraries.js` is the shared homepage/day-trip route. Durations are suggested time allowances, not measured travel times.
 - `LocalOrientation` is a schematic only. Connections are not driving routes; directions links open Google Maps. Whiteman links lead to official tour guidance.
-- The official park gallery supplied `knob-noster-creek.jpg` (knobnoster4_15420046695_o.jpg), `knob-noster-lakeshore.jpg` (knobnoster7_15419703292_o.jpg), `knob-noster-butterfly.jpg` (knobnoster8_15233364830_o.jpg), and `knob-noster-lodge.jpg` (knobnoster3_15233455028_o.jpg): https://mostateparks.com/park/knob-noster-state-park . New gallery images retain a source link; a reuse license was not established for these specific files.
-- `coffee-sknobs-exterior.jpg` comes from https://katytrailcreations.com/2025/04/26/coffee-sknobs-a-coffee-shop/ (image `sknobs.jpeg`). The photographer's visible watermark is retained, and the portrait is displayed uncropped with source attribution. Permission remains unconfirmed; replace or license this preview image before launch.
+- The official park gallery supplied `knob-noster-creek.jpg` (knobnoster4_15420046695_o.jpg), `knob-noster-lakeshore.jpg` (knobnoster7_15419703292_o.jpg), `knob-noster-butterfly.jpg` (knobnoster8_15233364830_o.jpg), and `knob-noster-lodge.jpg` (knobnoster3_15233455028_o.jpg): https://mostateparks.com/park/knob-noster-state-park . New gallery images retain a source link; reuse permission for these files was confirmed by the site owner on December 1, 2026.
+- `coffee-sknobs-exterior.jpg` comes from https://katytrailcreations.com/2025/04/26/coffee-sknobs-a-coffee-shop/ (image `sknobs.jpeg`). The photographer's visible watermark is retained, and the portrait is displayed uncropped with source attribution. Reuse permission was confirmed by the site owner on December 1, 2026; source attribution and the visible watermark are retained.
 - Shared editorial photos include native dimensions and a 600px responsive JPEG variant where appropriate. Existing JPEGs were retained to avoid adding an image-processing dependency.
 - Pre-review source backup: `outputs/design-review-backup/source-before-review.tgz`.
 
@@ -61,7 +61,7 @@ Mobile navigation now closes with Escape and returns focus to its toggle. The fa
 
 Deployment still needs the owner-selected host and production domain. Configure SPA fallback so direct visits to `/downtown`, `/itinerary`, and the other client routes load the app; Vite preview's fallback does not prove a production host is configured. Canonical URLs, sitemap, and absolute sharing metadata must use that real domain. No public deployment has been performed.
 
-Outstanding image rights: Jack’s Legacy storefront (MenuTuff), Coffee Sknobs exterior (Katy Trail Creations), and the four additional official park-gallery images. Attribution is present but is not evidence of reuse permission. Unused anniversary/picnic/woodland source assets are retained locally; do not treat them as cleared replacements.
+Photo permission update, December 1, 2026: the site owner confirmed reuse permission for the shop and additional park-gallery photographs and requested that the current images be kept. Source records identify this as owner confirmation, separately from the original public-domain photographs.
 
 ## GitHub → Vercel → portfolio
 
@@ -79,7 +79,7 @@ The redesign is integrated on `redesign/editorial-field-guide` from the existing
 
 For local macOS 13 verification, bundled Chromium is unsupported by this Playwright release. With Google Chrome installed, run `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`; CI continues to install the supported bundled Chromium on Linux. Tests use isolated port 4175 and never reuse an unrelated preview server.
 
-The project currently reports Vercel Authentication protection for non-custom domains. Verify anonymous access before placing the portfolio link; deployment access settings have not been changed. Image reuse permissions listed above remain unresolved before public publication.
+The project currently reports Vercel Authentication protection for non-custom domains. Verify anonymous access before placing the portfolio link; deployment access settings have not been changed. The owner’s image reuse confirmation is recorded above.
 
 Metadata limits: this is a client-rendered SPA. The HTML has homepage sharing metadata; route canonical/title updates run in the browser. Social crawlers that do not execute JavaScript may show the homepage card on deep links. Per-route social cards require prerendering or server rendering.
 

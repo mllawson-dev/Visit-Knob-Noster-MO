@@ -51,7 +51,9 @@ describe("photography", () => {
     if (photo.credit.endsWith("Public domain")) {
       expect(new URL(photo.creditUrl).hostname).toMatch(/^(commons\.wikimedia\.org|www\.dvidshub\.net)$/);
     } else {
-      expect(photo.rights).toBe("permission-unconfirmed");
+      expect(photo.rights).toBe("owner-confirmed");
+      expect(photo.permissionConfirmedBy).toBe("site-owner");
+      expect(photo.permissionConfirmedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
     expect(photo.width).toBeGreaterThan(0);
     expect(photo.height).toBeGreaterThan(0);
