@@ -38,7 +38,7 @@ export default function Home() {
               <Link className="editorial-link" to="/state-park">Explore the state park <span aria-hidden="true">⟶</span></Link>
             </article>
             <article>
-              <EditorialPhoto photo={PHOTOS.b2Sunset} />
+              <EditorialPhoto photo={PHOTOS.b2Liftoff} />
               <h3><Link to="/things-to-do">Look a little higher</Link></h3>
               <Link className="editorial-link" to="/things-to-do">Discover the Whiteman connection <span aria-hidden="true">⟶</span></Link>
             </article>
@@ -69,7 +69,7 @@ export default function Home() {
         <div className="wrap">
           <Chapter>03 — Follow your curiosity</Chapter>
           <div className="discoveries-grid">
-            <div><h2>Stay a little curious.</h2><p>There’s more than one way to spend a day here. Find your next stop, or see what’s on during your visit.</p><Link to="/things-to-do" className="editorial-link">Explore things to do <span aria-hidden="true">⟶</span></Link><div className="local-shop-feature"><h3>Good coffee. Local company.</h3><Link className="editorial-link" to="/downtown#coffee-sknobs">Discover Coffee Sknobs and more <span aria-hidden="true">⟶</span></Link></div></div>
+            <div><h2>Stay a little curious.</h2><p>There’s more than one way to spend a day here. Find your next stop, or see what’s on during your visit.</p><Link to="/things-to-do" className="editorial-link">Explore things to do <span aria-hidden="true">⟶</span></Link><div className="local-shop-feature"><EditorialPhoto photo={PHOTOS.coffeeSknobs} className="photo-portrait" /><h3>Good coffee. Local company.</h3><Link className="editorial-link" to="/downtown#coffee-sknobs">Discover Coffee Sknobs and more <span aria-hidden="true">⟶</span></Link></div></div>
             <div className="visit-updates"><WeatherWidget /><div className="calendar-links">
               <a href={SOURCES.chamber} target="_blank" rel="noreferrer"><span><small>Around town</small>Chamber events</span><span aria-hidden="true">↗</span></a>
               <a href={SOURCES.stateParkEvents} target="_blank" rel="noreferrer"><span><small>In the outdoors</small>State park programs</span><span aria-hidden="true">↗</span></a>

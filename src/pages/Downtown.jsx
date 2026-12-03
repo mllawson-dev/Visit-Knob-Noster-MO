@@ -18,7 +18,7 @@ export default function Downtown() {
       </PageHero>
       <section className="coffee-story">
         <div className="wrap coffee-story-grid">
-          <div className="coffee-field-note"><p className="kicker">The local rhythm</p><p>Pull up a chair.<br />Stay a little longer.</p><span>Knob Noster, Missouri</span></div>
+          <EditorialPhoto photo={PHOTOS.coffeeSknobs} className="photo-portrait" />
           <div>
             <p className="kicker">One good place to begin</p>
             <h2>A coffee.<br />A conversation.<br />A slower morning.</h2>

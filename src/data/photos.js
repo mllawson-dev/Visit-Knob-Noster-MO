@@ -63,12 +63,21 @@ const PHOTO_DETAILS = {
     creditUrl: "https://historicmissouri.org/files/show/113",
     alt: "Detail of a 1922 Sanborn map showing State Street's brick business blocks, the H. A. Wimer Lumber Co. and the Missionary Baptist Church in downtown Knob Noster",
   },
-  b2Sunset: {
-    position: "35% 50%",
-    credit: "U.S. Air Force / Senior Airman Noah D. Coger · Public domain",
+  b2Liftoff: {
+    // Show the whole wingspan; the blurred placeholder fills any letterbox.
+    fit: "contain",
+    credit: "U.S. Air Force / Airman 1st Class Matthew S. Domingos · Public domain",
     rights: "public-domain",
-    creditUrl: "https://www.dvidshub.net/image/7520829/b-2-bombers-train-with-luke-afb-fighters",
-    alt: "A Whiteman-based B-2 Spirit flying against sunlit clouds over Luke Air Force Base in Arizona",
+    creditUrl: "https://www.dvidshub.net/image/8351002/spirit-vigilance-2024",
+    alt: "A B-2 Spirit stealth bomber lifting off at Whiteman Air Force Base, its full flying-wing silhouette spread against a pale sky",
+  },
+  coffeeSknobs: {
+    credit: "Katy Trail Creations",
+    rights: "owner-confirmed",
+    permissionConfirmedBy: "site-owner",
+    permissionConfirmedOn: "2026-12-02",
+    creditUrl: "https://coffeesknobs.square.site/",
+    alt: "The hanging Coffee Sknobs sign outside a dark-painted brick storefront with glass garage-door windows on West McPherson Street",
   },
 };
 

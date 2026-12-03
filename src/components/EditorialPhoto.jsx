@@ -9,7 +9,7 @@ export default function EditorialPhoto({ photo, className = "", eager = false, s
       <picture>
         {photo.avifSrcSet && <source type="image/avif" srcSet={photo.avifSrcSet} sizes={imageSizes} />}
         {photo.srcSet && <source type="image/webp" srcSet={photo.srcSet} sizes={imageSizes} />}
-        <img src={photo.url} width={photo.width} height={photo.height} alt={photo.alt} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} decoding="async" style={{ objectPosition: photo.position }} onError={() => setFailed(true)} />
+        <img src={photo.url} width={photo.width} height={photo.height} alt={photo.alt} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} decoding="async" style={{ objectPosition: photo.position, objectFit: photo.fit }} onError={() => setFailed(true)} />
       </picture>
       {failed && <span className="photo-unavailable">Photo unavailable · {photo.alt}</span>}
       <figcaption><a href={photo.creditUrl} target="_blank" rel="noreferrer">{photo.creditPrefix || "Photo"}: {photo.credit}</a></figcaption>

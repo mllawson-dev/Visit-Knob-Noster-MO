@@ -62,15 +62,6 @@
     "placeholder": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwBQCdASocABUAPwFsr1ArJiQiqA1RYCAJZADFCy/BWzzKACdff0j1pcq94yUCe/HQ4wgwAPaOFxGqRPaY5tNcrRb4N4ZII2wLPqU1ltMVCce3C74CrL20YYTGZuu0ahBQCoZz8rQFzjW/+gM+9wrgDVIcLgl3VzBv/hxYZhBB23j1/g2oE/Ze/AA=",
     "color": "#78713b"
   },
-  "b2Sunset": {
-    "url": "/images/whiteman-b2-in-flight-fallback.jpg",
-    "srcSet": "/images/whiteman-b2-in-flight-640.webp 640w, /images/whiteman-b2-in-flight-1280.webp 1280w, /images/whiteman-b2-in-flight-2000.webp 2000w",
-    "avifSrcSet": "/images/whiteman-b2-in-flight-640.avif 640w, /images/whiteman-b2-in-flight-1280.avif 1280w, /images/whiteman-b2-in-flight-2000.avif 2000w",
-    "width": 2000,
-    "height": 1125,
-    "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAwCdASocABAAPwFsrU8rJiQiMAgBYCAJYgCdMoADOINi12GRipSAAPzNqx0ps645o+GmwSsFCSNCC+sDpHbrDYn3fs02WYAavXjSpjhCClSVx01SFtJ+hviAAAAA",
-    "color": "#a39574"
-  },
   "sanbornStateStreet": {
     "url": "/images/sanborn-1922-state-street-fallback.jpg",
     "srcSet": "/images/sanborn-1922-state-street-640.webp 640w, /images/sanborn-1922-state-street-940.webp 940w",
@@ -88,5 +79,23 @@
     "height": 580,
     "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASocABEAPu1kq0+ppSOiMBgIATAdiUAABe8GYRNFVdt9/XlgAP7qfBJcxsnR5LJRQB/DPYliCFp2SP29XdXslxYKA5ShfjNcOPBOKNYWnhgCg71NSGARBt+JAVU4xZgAAAA=",
     "color": "#e2d0c6"
+  },
+  "b2Liftoff": {
+    "url": "/images/whiteman-b2-liftoff-fallback.jpg",
+    "srcSet": "/images/whiteman-b2-liftoff-640.webp 640w, /images/whiteman-b2-liftoff-1280.webp 1280w, /images/whiteman-b2-liftoff-2000.webp 2000w",
+    "avifSrcSet": "/images/whiteman-b2-liftoff-640.avif 640w, /images/whiteman-b2-liftoff-1280.avif 1280w, /images/whiteman-b2-liftoff-2000.avif 2000w",
+    "width": 1280,
+    "height": 826,
+    "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBACdASocABIAPu1iq02ppaQiMBgMATAdiWIAsOwQ61+T+NMa+D1ruGAYAP6uiTYbxCJFlfe5mSdv0LbBq5axdRKRNf49RxhFwdgNcLp0VL+DiKnCr++VpyMnCD7lw3uIa9lKO8IPQAAA",
+    "color": "#707c62"
+  },
+  "coffeeSknobs": {
+    "url": "/images/coffee-sknobs-exterior-fallback.jpg",
+    "srcSet": "/images/coffee-sknobs-exterior-640.webp 640w, /images/coffee-sknobs-exterior-1280.webp 1280w",
+    "avifSrcSet": "/images/coffee-sknobs-exterior-640.avif 640w, /images/coffee-sknobs-exterior-1280.avif 1280w",
+    "width": 1280,
+    "height": 1567,
+    "placeholder": "data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAABQBgCdASocACIAPu1apk2ppKMiNVgIATAdiWUAvOH/dMGLpXNxCIlwKJWrLTYSNKOfKCNt5n5jBgWCgADXGyHivF+su4mNs8uNeLn0USpU3i0QmXsB0dtd/Lkp+NV71T9hpHWhvOyL+fYdCoAq50HExPIOaro86DhVrUJtTsFmm0Z+GYxqz6H7Xa7QuQm439Zh6D6jx6ISg7KfPHUgkdO6oDFNLK/xOuny7jhXRDjKm3TaIzBfs+CoxQLYHg07CPZeCmooQM5VdXpcXoDBjGdq790/haDapHsMuva1qylLiTMeN3Q7Dl8W5GdNrqQA",
+    "color": "#7d7d7a"
   }
 }

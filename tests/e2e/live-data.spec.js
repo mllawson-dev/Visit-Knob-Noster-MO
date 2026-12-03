@@ -53,7 +53,7 @@ test.describe("official links and credits", () => {
   test("every photo and map on the homepage is credited with a link to its source", async ({ page }) => {
     await page.goto("/");
     const photos = page.locator("figure.destination-photo");
-    await expect(photos).toHaveCount(6);
+    await expect(photos).toHaveCount(7);
     for (const photo of await photos.all()) {
       const credit=photo.locator("figcaption a");
       await expect(credit).toHaveCount(1);
